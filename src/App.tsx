@@ -1,38 +1,73 @@
 import { useEffect, useState } from 'react'
+import { Deadlines } from './components/Deadlines'
+import { HonoursPlanner } from './components/HonoursPlanner'
 import { ModuleDetails } from './components/ModuleDetails'
 import { ModuleList } from './components/ModuleList'
+import { PrintResults } from './components/PrintResults'
 import { Settings } from './components/Settings'
 import { Summary } from './components/Summary'
-import type { Grade } from './lib/gpa'
+import { IncomingTransfer } from './components/Transfer'
+import { WhatIfBar } from './components/WhatIfBar'
 import { courseUrl, fetchedOn, type Module } from './lib/modules'
+import { savePicture } from './lib/picture'
+import { setGrade, setPart, setResit, type Results } from './lib/results'
 import { loadState, saveState, STORAGE_KEY, type SavedState } from './lib/storage'
+import { isTransfer, readTransfer } from './lib/transfer'
 
 const dataDate = new Date(fetchedOn).toLocaleDateString('en-GB', { dateStyle: 'long' })
 
 export function App() {
-  const [state, setState] = useState(loadState)
+  const [saved, setSaved] = useState(loadState)
+  /** Grades being tried out in what-if mode, which aren't saved. */
+  const [draft, setDraft] = useState<Results | null>(null)
+  /** Undefined until the page is opened from a transfer link. Null if that link was damaged. */
+  const [incoming, setIncoming] = useState<SavedState | null>()
   const [saveFailed, setSaveFailed] = useState(false)
   const [openModule, setOpenModule] = useState<Module | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [plannerOpen, setPlannerOpen] = useState(false)
+  const [pictureFailed, setPictureFailed] = useState(false)
+  const state: SavedState = draft ? { ...saved, ...draft } : saved
 
-  useEffect(() => setSaveFailed(!saveState(state)), [state])
+  useEffect(() => setSaveFailed(!saveState(saved)), [saved])
 
   // Pick up changes made in another tab, so an old tab can't overwrite them.
   useEffect(() => {
     const sync = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY) setState(loadState())
+      if (event.key === STORAGE_KEY) setSaved(loadState())
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
   }, [])
 
-  const update = (changes: Partial<SavedState>) => setState((current) => ({ ...current, ...changes }))
+  useEffect(() => {
+    const receive = () => {
+      const { hash, pathname } = location
+      if (!isTransfer(hash)) return
+      // Take the grades out of the address bar and the browser's history.
+      history.replaceState(null, '', pathname)
+      void readTransfer(hash).then(setIncoming)
+    }
+    receive()
+    window.addEventListener('hashchange', receive)
+    return () => window.removeEventListener('hashchange', receive)
+  }, [])
 
-  const setGrade = (code: string, grade: Grade | null) => {
+  const update = (changes: Partial<SavedState>) => setSaved((current) => ({ ...current, ...changes }))
+
+  const updateResults = (change: (results: Results) => Results) => {
+    if (draft) {
+      setDraft(change(draft))
+      return
+    }
     // Ask the browser not to clear this site's data when it runs low on space.
-    if (!Object.keys(state.grades).length) void navigator.storage?.persist?.().catch(() => {})
-    const { [code]: _, ...others } = state.grades
-    update({ grades: grade ? { ...others, [code]: grade } : others })
+    if (!Object.keys(saved.grades).length) void navigator.storage?.persist?.().catch(() => {})
+    update(change(saved))
+  }
+
+  const startWhatIf = () => {
+    const { grades, resits, parts, electives } = saved
+    setDraft({ grades, resits, parts, electives })
   }
 
   return (
@@ -42,9 +77,11 @@ export function App() {
           <h1>GPA calculator</h1>
           <p>BSc (Hons) Artificial Intelligence and Data Science, IIT</p>
         </div>
-        <button type="button" onClick={() => setSettingsOpen(true)}>
-          Settings
-        </button>
+        {!draft && (
+          <button type="button" onClick={() => setSettingsOpen(true)}>
+            Settings
+          </button>
+        )}
       </header>
 
       {saveFailed && (
@@ -56,10 +93,44 @@ export function App() {
 
       <main>
         <Summary state={state} onTargetChange={(target) => update({ target })} onOpen={setOpenModule} />
+        <div className="tools wrap">
+          <button type="button" onClick={() => setPlannerOpen(true)}>
+            Plan honours
+          </button>
+          {!draft && (
+            <>
+              <button type="button" onClick={startWhatIf}>
+                What if?
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPictureFailed(false)
+                  savePicture(saved).catch(() => setPictureFailed(true))
+                }}
+              >
+                Save picture
+              </button>
+              <button type="button" onClick={() => print()}>
+                Print
+              </button>
+            </>
+          )}
+          <p role="status">{pictureFailed && "Your browser couldn't make the picture."}</p>
+        </div>
+        <Deadlines
+          deadlines={saved.deadlines}
+          current={saved.current}
+          onChange={(deadlines) => update({ deadlines })}
+        />
         <ModuleList
           state={state}
-          onGrade={setGrade}
-          onElective={(group, code) => update({ electives: { ...state.electives, [group]: code } })}
+          onGrade={(code, grade) => updateResults((results) => setGrade(results, code, grade))}
+          onResit={(code, grade) => updateResults((results) => setResit(results, code, grade))}
+          onElective={(group, code) =>
+            updateResults((results) => ({ ...results, electives: { ...results.electives, [group]: code } }))
+          }
+          onCurrent={(current) => update({ current })}
           onOpen={setOpenModule}
         />
       </main>
@@ -71,6 +142,10 @@ export function App() {
             <li>
               GPA is the average of your grade points, weighted by credits. RGU doesn't publish a GPA scale, so you can
               change the points in Settings.
+            </li>
+            <li>
+              A resit replaces the failed grade in your GPA, because RGU puts the grade you get on your transcript. When
+              RGU decides awards, a resit counts as a D at most.
             </li>
             <li>English Communication Skills is left out because its credits don't count towards the degree.</li>
             <li>
@@ -86,8 +161,41 @@ export function App() {
         </p>
       </footer>
 
-      {openModule && <ModuleDetails module={openModule} onClose={() => setOpenModule(null)} />}
-      {settingsOpen && <Settings state={state} onChange={setState} onClose={() => setSettingsOpen(false)} />}
+      {draft && (
+        <WhatIfBar
+          saved={saved}
+          tried={state}
+          onKeep={() => {
+            update(draft)
+            setDraft(null)
+          }}
+          onDiscard={() => setDraft(null)}
+        />
+      )}
+      <PrintResults state={saved} />
+
+      {openModule && (
+        <ModuleDetails
+          module={openModule}
+          part={state.parts[openModule.code]}
+          onPart={(part) => updateResults((results) => setPart(results, openModule, part))}
+          onClose={() => setOpenModule(null)}
+        />
+      )}
+      {plannerOpen && <HonoursPlanner state={state} onClose={() => setPlannerOpen(false)} />}
+      {settingsOpen && <Settings state={saved} onChange={setSaved} onClose={() => setSettingsOpen(false)} />}
+      {incoming !== undefined && (
+        <IncomingTransfer
+          saved={saved}
+          incoming={incoming}
+          onReplace={(state) => {
+            setSaved(state)
+            setDraft(null)
+            setIncoming(undefined)
+          }}
+          onClose={() => setIncoming(undefined)}
+        />
+      )}
     </>
   )
 }

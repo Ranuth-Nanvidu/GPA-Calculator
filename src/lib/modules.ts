@@ -21,6 +21,16 @@ export interface Module {
   url: string
 }
 
+/** The assessments behind the rows and columns of a module's grading table. */
+export function gradingParts({ gradingGrid, assessments }: Module) {
+  if (!gradingGrid) return null
+  // Two pieces of coursework share a category. RGU puts the one with more weight on the rows.
+  const rows =
+    assessments.find((a) => a.category === gradingGrid.rows) ??
+    assessments.reduce((most, a) => (a.weighting > most.weighting ? a : most))
+  return [rows, assessments.find((a) => a !== rows)!] as const
+}
+
 export const modules: Module[] = data.modules
 export const { courseUrl, fetchedOn } = data
 export const stages = [1, 2, 3, 4]

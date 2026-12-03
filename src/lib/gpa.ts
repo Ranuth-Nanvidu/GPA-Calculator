@@ -15,6 +15,14 @@ type CreditModule = Pick<Module, 'code' | 'credits' | 'stage' | 'electiveGroup' 
 const sumCredits = (modules: CreditModule[]) => modules.reduce((sum, m) => sum + m.credits, 0)
 const atLeast = (grade: Grade, minimum: Grade) => GRADES.indexOf(grade) <= GRADES.indexOf(minimum)
 
+export const isPass = (grade: Grade) => atLeast(grade, 'D')
+
+/** The grades that stand now: the latest resit where there is one, otherwise the first attempt. */
+export const finalGrades = ({ grades, resits }: { grades: Grades; resits: Grades }): Grades => ({
+  ...grades,
+  ...resits,
+})
+
 /** Modules that count towards the degree: core modules plus the chosen electives. */
 export function countedModules<T extends CreditModule>(modules: T[], electives: Electives): T[] {
   return modules.filter(
@@ -75,6 +83,13 @@ const HONOURS_CLASSES: { name: string; criteria: [share: number, minimum: Grade]
   { name: 'Third', criteria: [[0.5, 'D']] },
 ]
 
+export const HONOURS_NAMES = HONOURS_CLASSES.map(({ name }) => name)
+
+const reaches = (name: string, finalYear: CreditModule[], grades: Grades, credits: number) =>
+  HONOURS_CLASSES.find((c) => c.name === name)!.criteria.every(
+    ([share, minimum]) => creditsAtLeast(finalYear, grades, minimum) >= share * credits,
+  )
+
 export interface Honours {
   /** Null when the grades so far are below a Third. */
   name: string | null
@@ -82,17 +97,44 @@ export interface Honours {
   hasFailedModule: boolean
 }
 
-/** Honours class from the Year 4 grades so far, or null if there are none. */
-export function honours(counted: CreditModule[], grades: Grades): Honours | null {
+/** Honours class from the Year 4 grades so far, or null if there are none. Only first attempts decide it. */
+export function honours(counted: CreditModule[], grades: Grades, resits: Grades = {}): Honours | null {
   const finalYear = counted.filter((m) => m.stage === HONOURS_STAGE)
   const gradedCredits = creditsGraded(finalYear, grades)
   if (!gradedCredits) return null
-  const match = HONOURS_CLASSES.find(({ criteria }) =>
-    criteria.every(([share, minimum]) => creditsAtLeast(finalYear, grades, minimum) >= share * gradedCredits),
-  )
   return {
-    name: match?.name ?? null,
+    name: HONOURS_NAMES.find((name) => reaches(name, finalYear, grades, gradedCredits)) ?? null,
     gradedCredits,
-    hasFailedModule: creditsEarned(finalYear, grades) < gradedCredits,
+    hasFailedModule: creditsEarned(finalYear, finalGrades({ grades, resits })) < gradedCredits,
+  }
+}
+
+const PASSES = GRADES.filter(isPass)
+
+export interface HonoursRoutes {
+  /** Year 4 modules without a grade. Null stands for an elective that hasn't been chosen. */
+  open: { code: string | null; credits: number }[]
+  /** The lowest grades that reach the class, in the order of `open`. Empty if it's out of reach. */
+  routes: Grade[][]
+}
+
+/** Every way to reach an honours class where no grade could be any lower. */
+export function honoursRoutes(name: string, counted: CreditModule[], grades: Grades): HonoursRoutes {
+  const finalYear = counted.filter((m) => m.stage === HONOURS_STAGE)
+  const missing = STAGE_CREDITS - sumCredits(finalYear)
+  const elective = { code: '', credits: missing, stage: HONOURS_STAGE, electiveGroup: null, countsTowardsAward: true }
+  const all = missing ? [...finalYear, elective] : finalYear
+  const open = all.filter((m) => !grades[m.code])
+
+  const works = (tried: Grade[]) =>
+    reaches(name, all, { ...grades, ...Object.fromEntries(open.map((m, i) => [m.code, tried[i]])) }, STAGE_CREDITS)
+  const lowered = (tried: Grade[], index: number) =>
+    tried.map((grade, i) => (i === index ? PASSES[PASSES.indexOf(grade) + 1] : grade))
+
+  return {
+    open: open.map(({ code, credits }) => ({ code: code || null, credits })),
+    routes: open
+      .reduce<Grade[][]>((sets) => sets.flatMap((set) => PASSES.map((grade) => [...set, grade])), [[]])
+      .filter((tried) => works(tried) && !tried.some((grade, i) => grade !== 'D' && works(lowered(tried, i)))),
   }
 }

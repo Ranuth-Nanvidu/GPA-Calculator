@@ -7,6 +7,7 @@
   --ink-soft: #535c82;
   --line: #d2d7e8;
   --accent: #23358a;
+  --late: #b32d1b;
   --lapis: #17256e;
   --lapis-deep: #0e1850;
   --lapis-stone: #2b3f97;
@@ -25,6 +26,7 @@
     --ink-soft: #a9b3da;
     --line: #2d376b;
     --accent: #9db0f5;
+    --late: #ff9a8a;
   }
 }
 
@@ -115,6 +117,7 @@ a {
 
 button,
 .button,
+select,
 input {
   min-height: 2.5rem;
   padding: 0 0.875rem;
@@ -497,19 +500,60 @@ button:hover,
   width: 5rem;
 }
 
-/* Modules */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
 
-.modules-head {
+.tools p:not(:empty) {
+  width: 100%;
+  text-align: center;
+}
+
+.section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: 1rem;
-  margin: 4rem 0 1.5rem;
+  margin: 3.5rem 0 1.5rem;
 }
 
-.modules-head input {
-  width: min(100%, 18rem);
+.section-head .actions {
+  margin: 0;
+}
+
+/* Deadlines */
+
+.deadlines .section-head {
+  margin-bottom: 0.75rem;
+}
+
+.deadlines li {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.deadlines li .note {
+  display: block;
+}
+
+.deadlines [data-late] strong {
+  color: var(--late);
+}
+
+/* Modules */
+
+.section-head input {
+  width: 16rem;
+  max-width: 100%;
 }
 
 .empty {
@@ -560,9 +604,43 @@ button:hover,
 
 .module {
   display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding: 0.875rem 1.25rem;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem 0.875rem 0.625rem;
+}
+
+.star,
+.star:hover {
+  width: 2.5rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+}
+
+.star svg {
+  display: block;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.25;
+}
+
+.star:hover svg {
+  stroke: var(--accent);
+}
+
+.star[aria-pressed='true'] svg {
+  fill: var(--gilt);
+  stroke: #8a5c1e;
+}
+
+.marks {
+  grid-column: 1 / -1;
+  padding-left: 0.625rem;
+}
+
+.marks .note {
+  margin: 0.5rem 0 0.125rem;
 }
 
 .module + .module {
@@ -693,6 +771,10 @@ dialog::backdrop {
   border-bottom: 3px solid var(--gilt);
 }
 
+.dialog-body > header button {
+  flex: none;
+}
+
 .dialog-body h2 {
   font-size: 1.5rem;
 }
@@ -752,6 +834,234 @@ table th {
   background: var(--marble);
 }
 
+td[data-near] {
+  background: var(--marble);
+  font-weight: 700;
+}
+
+td[data-grade] {
+  background: var(--fill);
+  color: var(--on-fill);
+  font-weight: 700;
+}
+
+.routes th {
+  width: auto;
+  overflow-wrap: normal;
+  min-width: 4rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.routes th[scope='row'] {
+  text-align: left;
+}
+
+.routes + p,
+.table-scroll + .note {
+  margin-top: 1rem;
+}
+
+.parts {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0;
+}
+
+.parts p[role] {
+  margin-top: 0.5rem;
+}
+
+.parts .grades,
+.choices {
+  justify-content: start;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.choices label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 4.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.choices label:has(:checked) {
+  background: var(--accent);
+  color: var(--panel);
+}
+
+.choices label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  min-width: 0;
+}
+
+.form button {
+  justify-self: start;
+}
+
+/* What-if mode stays in view, so the GPA can be seen while grades are changed. */
+
+.what-if {
+  --accent: var(--gilt);
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.75rem max(1rem, 50% - 31rem);
+  border-top: 3px solid var(--gilt);
+  background: var(--lapis);
+  color: var(--lapis-text);
+  font-size: 0.875rem;
+}
+
+.what-if:focus {
+  outline: none;
+}
+
+.what-if strong {
+  display: block;
+  color: var(--gilt);
+  font-size: 1.125rem;
+}
+
+.what-if .actions {
+  margin: 0;
+}
+
+.what-if button {
+  background: none;
+  color: var(--gilt);
+}
+
+.what-if button:hover {
+  background: var(--gilt);
+  color: var(--lapis-deep);
+}
+
+/* Only in the saved picture */
+
+.picture-title,
+.picture-gpa,
+.picture-label {
+  font-family: var(--display);
+}
+
+.picture-title {
+  fill: var(--gilt);
+  font-size: 40px;
+}
+
+.picture-note {
+  fill: var(--lapis-text);
+  font-size: 25px;
+}
+
+.picture-label,
+.picture-gpa {
+  fill: var(--lapis);
+}
+
+.picture-label {
+  font-size: 19px;
+}
+
+.picture-gpa {
+  font-size: 96px;
+}
+
+.print {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+
+  #root > :not(.print) {
+    display: none;
+  }
+
+  .print {
+    display: block;
+  }
+
+  .print h1 {
+    font-size: 18pt;
+  }
+
+  .print table {
+    width: 100%;
+    margin: 10pt 0;
+    break-inside: avoid;
+  }
+
+  .print th,
+  .print td {
+    width: auto;
+    padding: 2pt 6pt;
+    border: 0;
+    border-bottom: 0.5pt solid #999999;
+    background: none;
+    text-align: left;
+  }
+
+  .print th:nth-child(n + 2),
+  .print td:nth-child(n + 2) {
+    width: 24mm;
+  }
+}
+
 .points,
 .actions {
   display: flex;
@@ -783,7 +1093,11 @@ table th {
   }
 
   .module {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .marks {
+    grid-column: auto;
   }
 
   .grades {

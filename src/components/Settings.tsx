@@ -1,22 +1,15 @@
 import { useState } from 'react'
 import { GRADES } from '../lib/gpa'
+import { download } from '../lib/download'
 import { parseState, type SavedState } from '../lib/storage'
 import { Dialog } from './Dialog'
 import { NumberField } from './NumberField'
+import { Transfer } from './Transfer'
 
 interface Props {
   state: SavedState
   onChange: (state: SavedState) => void
   onClose: () => void
-}
-
-function downloadBackup(state: SavedState) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'gpa-backup.json'
-  link.click()
-  URL.revokeObjectURL(url)
 }
 
 export function Settings({ state, onChange, onClose }: Props) {
@@ -47,13 +40,15 @@ export function Settings({ state, onChange, onClose }: Props) {
         ))}
       </div>
 
+      <h3>Move to another device</h3>
+      <Transfer state={state} />
+
       <h3>Backup</h3>
       <p className="note">
-        Your grades are saved in this browser only. Use a backup file to move them to another device. Importing replaces
-        the grades here.
+        Your grades are saved in this browser only, so keep a copy. Importing a backup replaces everything here.
       </p>
       <div className="actions">
-        <button type="button" onClick={() => downloadBackup(state)}>
+        <button type="button" onClick={() => download('gpa-backup.json', JSON.stringify(state, null, 2), 'application/json')}>
           Export backup
         </button>
         <label className="button">
@@ -79,7 +74,7 @@ export function Settings({ state, onChange, onClose }: Props) {
               type="button"
               className="danger"
               onClick={() => {
-                onChange({ ...state, grades: {} })
+                onChange({ ...state, grades: {}, resits: {}, parts: {} })
                 setConfirmingClear(false)
                 setMessage('All grades cleared.')
               }}

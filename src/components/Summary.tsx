@@ -1,17 +1,14 @@
 import { useState } from 'react'
 import {
-  countedModules,
-  creditsEarned,
   creditsGraded,
   DEGREE_CREDITS,
-  gpa,
-  honours,
   STAGE_CREDITS,
   targetAverage,
   type Honours,
   type TargetResult,
 } from '../lib/gpa'
-import { modules, type Module } from '../lib/modules'
+import type { Module } from '../lib/modules'
+import { overview } from '../lib/overview'
 import type { SavedState } from '../lib/storage'
 import { NumberField } from './NumberField'
 import { describe, Vault } from './Vault'
@@ -53,10 +50,8 @@ function targetNote(result: TargetResult) {
 
 export function Summary({ state, onTargetChange, onOpen }: Props) {
   const [pointed, setPointed] = useState<Module | null>(null)
-  const { grades, electives, points, target } = state
-  const counted = countedModules(modules, electives)
-  const overall = gpa(counted, grades, points)
-  const honoursResult = honours(counted, grades)
+  const { electives, points, target } = state
+  const { counted, grades, earned, gpa: overall, honours: honoursResult } = overview(state)
 
   return (
     <section className="summary" aria-label="Summary">
@@ -73,7 +68,7 @@ export function Summary({ state, onTargetChange, onOpen }: Props) {
       <dl className="tondi">
         <div>
           <dt>Credits earned</dt>
-          <dd className="figure">{creditsEarned(counted, grades)}</dd>
+          <dd className="figure">{earned}</dd>
           <dd>of {DEGREE_CREDITS}</dd>
         </div>
         <div>

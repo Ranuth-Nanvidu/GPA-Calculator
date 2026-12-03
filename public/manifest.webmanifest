@@ -1,0 +1,13 @@
+{
+  "name": "GPA calculator",
+  "short_name": "GPA",
+  "description": "Modules and GPA calculator for BSc (Hons) Artificial Intelligence and Data Science at IIT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17256e",
+  "theme_color": "#17256e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

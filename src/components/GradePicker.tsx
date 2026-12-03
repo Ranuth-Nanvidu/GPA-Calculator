@@ -3,16 +3,17 @@ import { GRADES, type Grade } from '../lib/gpa'
 interface Props {
   label: string
   name: string
-  value: Grade | undefined
-  disabled: boolean
+  value: Grade | null | undefined
+  disabled?: boolean
+  grades?: readonly Grade[]
   onChange: (grade: Grade | null) => void
 }
 
 /** One tap sets a grade, and choosing the same grade again removes it. */
-export function GradePicker({ label, name, value, disabled, onChange }: Props) {
+export function GradePicker({ label, name, value, disabled, grades = GRADES, onChange }: Props) {
   return (
     <div className="grades" role="radiogroup" aria-label={label}>
-      {GRADES.map((grade) => (
+      {grades.map((grade) => (
         <label key={grade} data-grade={value === grade ? grade : undefined}>
           <input
             type="radio"

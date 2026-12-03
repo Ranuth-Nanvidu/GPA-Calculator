@@ -1,11 +1,23 @@
 import { GRADES } from '../lib/gpa'
-import type { Module } from '../lib/modules'
+import { gradingParts, type Module } from '../lib/modules'
+import { gradeFromParts, type Part } from '../lib/results'
 import { Dialog } from './Dialog'
+import { GradePicker } from './GradePicker'
 
 const GRID_GRADES = GRADES.filter((grade) => grade !== 'NS')
 
-export function ModuleDetails({ module, onClose }: { module: Module; onClose: () => void }) {
+interface Props {
+  module: Module
+  part: Part | undefined
+  onPart: (part: Part) => void
+  onClose: () => void
+}
+
+export function ModuleDetails({ module, part = [null, null], onPart, onClose }: Props) {
   const { gradingGrid: grid } = module
+  const parts = gradingParts(module)
+  const [row, column] = part
+  const result = gradeFromParts(module, part)
   return (
     <Dialog title={module.title} onClose={onClose}>
       <p className="note">
@@ -29,6 +41,35 @@ export function ModuleDetails({ module, onClose }: { module: Module; onClose: ()
 
       <h3>How it's graded</h3>
       <p>{module.gradingRule}</p>
+      {grid && parts && (
+        <div className="parts">
+          <p>{grid.rows}, {parts[0].weighting}%</p>
+          <GradePicker
+            label={`${grid.rows} grade`}
+            name="part-row"
+            value={row}
+            grades={GRID_GRADES}
+            onChange={(grade) => onPart([grade, column])}
+          />
+          <p>{grid.columns}, {parts[1].weighting}%</p>
+          <GradePicker
+            label={`${grid.columns} grade`}
+            name="part-column"
+            value={column}
+            grades={GRID_GRADES}
+            onChange={(grade) => onPart([row, grade])}
+          />
+          <p role="status">
+            {result ? (
+              <>
+                Module grade: <strong>{result}</strong>
+              </>
+            ) : (
+              'Choose both grades to set your module grade.'
+            )}
+          </p>
+        </div>
+      )}
       {grid && (
         <div className="table-scroll">
           <table>
@@ -49,9 +90,19 @@ export function ModuleDetails({ module, onClose }: { module: Module; onClose: ()
               {grid.results.map((results, index) => (
                 <tr key={GRID_GRADES[index]}>
                   <th scope="row">{GRID_GRADES[index]}</th>
-                  {results.map((result, column) => (
-                    <td key={column}>{result}</td>
-                  ))}
+                  {results.map((cell, cellColumn) => {
+                    const inRow = GRID_GRADES[index] === row
+                    const inColumn = GRID_GRADES[cellColumn] === column
+                    return (
+                      <td
+                        key={cellColumn}
+                        data-near={inRow || inColumn || undefined}
+                        data-grade={inRow && inColumn ? cell : undefined}
+                      >
+                        {cell}
+                      </td>
+                    )
+                  })}
                 </tr>
               ))}
             </tbody>
