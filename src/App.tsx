@@ -106,7 +106,10 @@ export function App() {
                 type="button"
                 onClick={() => {
                   setPictureFailed(false)
-                  savePicture(saved).catch(() => setPictureFailed(true))
+                  savePicture(saved).catch((error) => {
+                    console.error(error)
+                    setPictureFailed(true)
+                  })
                 }}
               >
                 Save picture
