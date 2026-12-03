@@ -32,11 +32,10 @@ interface Props {
 }
 
 function honoursNote(result: Honours | null) {
-  if (!result) return 'Appears when you add a Year 4 grade.'
-  if (result.hasFailedModule) return 'You must pass every Year 4 module to get honours.'
-  if (result.gradedCredits < STAGE_CREDITS)
-    return `Provisional, from ${result.gradedCredits} of ${STAGE_CREDITS} Year 4 credits.`
-  return 'From all your Year 4 grades.'
+  if (!result) return 'Needs a Year 4 grade'
+  if (result.hasFailedModule) return 'If you pass all of Year 4'
+  if (result.gradedCredits < STAGE_CREDITS) return `So far, from ${result.gradedCredits} Year 4 credits`
+  return 'From all your Year 4 grades'
 }
 
 function targetNote(result: TargetResult) {
@@ -60,7 +59,7 @@ export function Summary({ state, onTargetChange, onOpen }: Props) {
   const honoursResult = honours(counted, grades)
 
   return (
-    <section aria-label="Summary">
+    <section className="summary" aria-label="Summary">
       <div className="hall">
         <div className="hall-view">
           <Vault grades={grades} electives={electives} points={points} onOpen={onOpen} onPoint={setPointed} />
@@ -71,8 +70,21 @@ export function Summary({ state, onTargetChange, onOpen }: Props) {
         </div>
       </div>
 
+      <dl className="tondi">
+        <div>
+          <dt>Credits earned</dt>
+          <dd className="figure">{creditsEarned(counted, grades)}</dd>
+          <dd>of {DEGREE_CREDITS}</dd>
+        </div>
+        <div>
+          <dt>Honours class</dt>
+          <dd className="figure">{honoursResult ? (honoursResult.name ?? 'None') : '–'}</dd>
+          <dd>{honoursNote(honoursResult)}</dd>
+        </div>
+      </dl>
+
       <div className="caption wrap">
-        <p>
+        <p className="lead">
           {overall === null
             ? 'Add a grade below to see your GPA.'
             : `Your GPA is out of ${Math.max(...Object.values(points))}, from ${creditsGraded(counted, grades)} graded credits.`}
@@ -88,33 +100,15 @@ export function Summary({ state, onTargetChange, onOpen }: Props) {
             </li>
           ))}
         </ul>
-      </div>
-
-      <dl className="facts wrap">
-        <div>
-          <dt>Credits earned</dt>
-          <dd>
-            {creditsEarned(counted, grades)} <small>of {DEGREE_CREDITS}</small>
-          </dd>
-          <dd className="note">Grade D or better earns the credits.</dd>
-        </div>
-        <div>
-          <dt>Honours class</dt>
-          <dd>{honoursResult ? (honoursResult.name ?? 'Below a Third') : '–'}</dd>
-          <dd className="note">{honoursNote(honoursResult)}</dd>
-        </div>
-        <div>
-          <dt>Target GPA</dt>
-          <dd>
-            <NumberField label="Target GPA" value={target} onChange={onTargetChange} />
-          </dd>
-          <dd className="note" aria-live="polite">
+        <div className="target">
+          <NumberField label="Target GPA" value={target} onChange={onTargetChange} />
+          <p aria-live="polite">
             {target === null
               ? 'Enter a GPA to see the average you need.'
               : targetNote(targetAverage(counted, grades, points, target))}
-          </dd>
+          </p>
         </div>
-      </dl>
+      </div>
     </section>
   )
 }

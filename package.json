@@ -11,7 +11,7 @@
     "fetch-modules": "node scripts/fetch-modules.mjs"
   },
   "dependencies": {
-    "@fontsource/marcellus": "^5.3.0",
+    "@fontsource/quattrocento": "^5.3.0",
     "@fontsource/quattrocento-sans": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

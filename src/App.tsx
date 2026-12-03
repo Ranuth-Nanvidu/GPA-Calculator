@@ -37,7 +37,7 @@ export function App() {
 
   return (
     <>
-      <header className="masthead wrap">
+      <header className="masthead">
         <div>
           <h1>GPA calculator</h1>
           <p>BSc (Hons) Artificial Intelligence and Data Science, IIT</p>

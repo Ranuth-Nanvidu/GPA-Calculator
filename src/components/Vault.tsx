@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { countedModules, gpa, STAGE_CREDITS, type Electives, type Grades, type Points } from '../lib/gpa'
 import { modules, stages, type Module } from '../lib/modules'
 
@@ -12,26 +12,49 @@ interface Props {
 
 // The drawing is a hall in one-point perspective. Everything is measured from
 // the vanishing point at 0,0, which is also the centre of every arch.
-const OPENING = 144
-const ARCH_GAP = 5
-const ARCH_WIDTH = 58
+const OPENING = 142
+const ARCH_WIDTH = 52
+const ARCH_GAP = 12
 const FLOOR_FAR = 50
 const FLOOR_NEAR = 138
 const FLOOR_END = 184
-const FLOOR_HALF_WIDTH = 396
+const FLOOR_HALF_WIDTH = 392
 const TILES_ACROSS = 8
 const FRONT_TILES = 40
 
 const round = (value: number) => Number(value.toFixed(1))
 
-/** A block of an arch between two angles, in radians from the right-hand side. */
-function stonePath(inner: number, outer: number, from: number, to: number, inset: number) {
+interface Stone {
+  /** Null for an elective that hasn't been chosen yet. */
+  module: Module | null
+  from: number
+  to: number
+}
+
+/** Places a year's modules around an arch, from left to right. Angles are in radians from the right. */
+function stonesFor(stage: number, counted: Module[]): Stone[] {
+  let placed = 0
+  const place = (module: Module | null, credits: number): Stone => {
+    const from = Math.PI * (1 - placed / STAGE_CREDITS)
+    placed += credits
+    return { module, from, to: Math.PI * (1 - placed / STAGE_CREDITS) }
+  }
+  const stones = counted.filter((m) => m.stage === stage).map((m) => place(m, m.credits))
+  if (placed < STAGE_CREDITS) stones.push(place(null, STAGE_CREDITS - placed))
+  return stones
+}
+
+function stonePath(inner: number, outer: number, { from, to }: Stone, inset: number) {
   const corner = (radius: number, angle: number) =>
     `${round(radius * Math.cos(angle))} ${round(-radius * Math.sin(angle))}`
   const start = (radius: number) => corner(radius, from - inset / radius)
   const end = (radius: number) => corner(radius, to + inset / radius)
   return `M${start(outer)}A${outer} ${outer} 0 0 1 ${end(outer)}L${end(inner)}A${inner} ${inner} 0 0 0 ${start(inner)}Z`
 }
+
+/** An arch outline standing on two legs. */
+const archPath = (radius: number, legs: number) =>
+  `M${-radius} ${round(legs)}V0A${radius} ${radius} 0 0 1 ${radius} 0V${round(legs)}`
 
 /** The dark tiles of a chequered floor that recedes to the vanishing point. */
 function floorPath() {
@@ -68,13 +91,43 @@ function starsPath() {
   return path
 }
 
+const FLOOR_OUTLINE = `M${-OPENING} ${FLOOR_FAR}H${OPENING}L${FLOOR_HALF_WIDTH} ${FLOOR_NEAR}H2640V${FLOOR_END}H-2640V${FLOOR_NEAR}H${-FLOOR_HALF_WIDTH}Z`
 const FLOOR = floorPath()
 const STARS = starsPath()
+const CYPRESSES = [
+  [-124, 30],
+  [-115, 22],
+  [-98, 17],
+  [70, 18],
+  [106, 26],
+  [116, 34],
+  [127, 24],
+]
 
 export const describe = (module: Module, grades: Grades) =>
   `${module.code} ${module.title}, ${module.credits} credits, ${
     grades[module.code] ? `grade ${grades[module.code]}` : 'not graded'
   }`
+
+/** The view through the hall: Florence, with its cathedral dome, among hills. */
+function Landscape() {
+  return (
+    <g>
+      <path fill="url(#sky)" d={`${archPath(OPENING, FLOOR_FAR)}Z`} />
+      <path fill="#a9bfd0" d="M-142 50V22C-112 8-92 14-66 23S-18 32 8 20 70 8 98 16 130 24 142 18V50Z" />
+      <g fill="#8098b3" transform="translate(-12 48) scale(.82)">
+        <path d="M-52 0V-17L-44 -22H-8V0ZM-8 0V-22H36V0Z" />
+        <path d="M-8 -22C-8 -36 4 -46 12 -49H16C24 -46 36 -36 36 -22Z" />
+        <path d="M11 -48V-55L14 -60L17 -55V-48ZM-68 0V-46H-58V0Z" />
+        <path d="M36 0V-12H50V-8H62V-13H72V0ZM-68 0V-9H-84V-6H-96V0Z" />
+      </g>
+      <path fill="#5c7a78" d="M-142 50V39C-104 31-74 44-38 43S34 38 68 41 122 43 142 36V50Z" />
+      {CYPRESSES.map(([x, height]) => (
+        <path key={x} fill="#33544f" d={`M${x} 50c-5-5-3-${height * 0.7} 0-${height}c3 ${height * 0.3} 5 ${height - 5} 0 ${height}z`} />
+      ))}
+    </g>
+  )
+}
 
 export function Vault({ grades, electives, points, onOpen, onPoint }: Props) {
   const counted = countedModules(modules, electives)
@@ -84,103 +137,124 @@ export function Vault({ grades, electives, points, onOpen, onPoint }: Props) {
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8fb8de" />
-          <stop offset="1" stopColor="#f6e6c8" />
+          <stop offset=".75" stopColor="#f8ead0" />
         </linearGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".22" />
+          <stop offset=".5" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity=".1" />
+        </linearGradient>
+        <radialGradient id="dusk" gradientUnits="userSpaceOnUse" cx="0" cy="40" r="560">
+          <stop offset=".15" stopColor="#0e1850" stopOpacity="0" />
+          <stop offset="1" stopColor="#0e1850" stopOpacity=".7" />
+        </radialGradient>
       </defs>
       <path className="stars" d={STARS} />
-      <path className="vault-wall" d={`M-395 ${FLOOR_NEAR}V0A395 395 0 0 1 395 0V${FLOOR_NEAR}Z`} />
-
-      <path
-        className="floor-light"
-        d={`M${-OPENING} ${FLOOR_FAR}H${OPENING}L${FLOOR_HALF_WIDTH} ${FLOOR_NEAR}H2640V${FLOOR_END}H-2640V${FLOOR_NEAR}H${-FLOOR_HALF_WIDTH}Z`}
-      />
+      <path className="vault-wall" d={`${archPath(FLOOR_HALF_WIDTH + 4, FLOOR_NEAR)}Z`} />
+      <path className="floor-light" d={FLOOR_OUTLINE} />
       <path className="floor-dark" d={FLOOR} />
-
-      <path fill="url(#sky)" d={`M${-OPENING} ${FLOOR_FAR}V0A${OPENING} ${OPENING} 0 0 1 ${OPENING} 0V${FLOOR_FAR}Z`} />
-      <path fill="#8ba9bf" d="M-144 50V24C-112 10-92 16-66 25S-18 34 8 21 70 8 98 18 130 25 144 20V50Z" />
-      <path fill="#5f8088" d="M-144 50V38C-104 28-74 42-38 40S34 30 68 37 122 42 144 34V50Z" />
+      <path fill="url(#dusk)" d={FLOOR_OUTLINE} />
+      <Landscape />
 
       {stages.map((stage, index) => {
-        const inner = OPENING + 4 + index * (ARCH_WIDTH + ARCH_GAP)
+        const inner = OPENING + 6 + index * (ARCH_WIDTH + ARCH_GAP)
         const outer = inner + ARCH_WIDTH
         const middle = inner + ARCH_WIDTH / 2
-        const pierHeight = (FLOOR_NEAR / FLOOR_HALF_WIDTH) * outer
-        const inStage = counted.filter((m) => m.stage === stage)
-        const average = gpa(inStage, grades, points)
-        let credits = 0
-
-        const stone = (module: Module | null, size: number) => {
-          const from = Math.PI * (1 - credits / STAGE_CREDITS)
-          credits += size
-          const to = Math.PI * (1 - credits / STAGE_CREDITS)
-          const tilt = 90 - ((from + to) / 2) * (180 / Math.PI)
-          const grade = module ? grades[module.code] : undefined
-          const face = <path className="stone-face" d={stonePath(inner, outer, from, to, 1.5)} />
-          const label = (
-            <g transform={`rotate(${round(tilt)}) translate(0 ${-middle})`}>
-              {grade && (
-                <text className="stone-grade" y="-9">
-                  {grade}
-                </text>
-              )}
-              <text className="stone-code" y={grade ? 15 : 0}>
-                {module?.code ?? 'Elective'}
-              </text>
-            </g>
-          )
-          if (!module) {
-            return (
-              <g className="stone stone-open" key={`elective-${credits}`}>
-                {face}
-                {label}
-              </g>
-            )
-          }
-          return (
-            <g
-              key={module.code}
-              className="stone"
-              data-grade={grade}
-              role="button"
-              tabIndex={0}
-              aria-label={describe(module, grades)}
-              onClick={() => onOpen(module)}
-              onKeyDown={(event: KeyboardEvent) => {
-                if (event.key !== 'Enter' && event.key !== ' ') return
-                event.preventDefault()
-                onOpen(module)
-              }}
-              onMouseEnter={() => onPoint(module)}
-              onMouseLeave={() => onPoint(null)}
-              onFocus={() => onPoint(module)}
-              onBlur={() => onPoint(null)}
-            >
-              {face}
-              <path className="stone-carving" d={stonePath(inner + 5, outer - 5, from, to, 6.5)} />
-              {label}
-            </g>
-          )
-        }
-
-        const stones = inStage.map((module) => stone(module, module.credits))
-        const missing = STAGE_CREDITS - credits
+        const pierHeight = round((FLOOR_NEAR / FLOOR_HALF_WIDTH) * outer)
+        const average = gpa(
+          counted.filter((m) => m.stage === stage),
+          grades,
+          points,
+        )
         return (
-          <g key={stage}>
+          <g className="arch" key={stage} style={{ '--order': index } as CSSProperties}>
             {[-outer, inner].map((x) => (
-              <rect className="pier" key={x} x={x} y="2" width={ARCH_WIDTH} height={round(pierHeight - 2)} />
+              <g key={x}>
+                <rect className="pier" x={x} y="0" width={ARCH_WIDTH} height={pierHeight} />
+                <rect className="capital" x={x - 4} y="0" width={ARCH_WIDTH + 8} height="5" />
+                <rect className="capital" x={x - 2} y="7" width={ARCH_WIDTH + 4} height="2" />
+                <rect className="capital" x={x - 4} y={pierHeight - 5} width={ARCH_WIDTH + 8} height="5" />
+              </g>
             ))}
-            <text className="pier-label" x={-middle} y="34">
+            <text className="pier-label" x={-middle} y="37">
               <tspan className="pier-word">Year </tspan>
               {stage}
             </text>
-            <text className="pier-label pier-gpa" x={middle} y="34">
+            <text className="pier-label pier-gpa" x={middle} y="37">
               {average === null ? '–' : average.toFixed(2)}
             </text>
-            {stones}
-            {missing > 0 && stone(null, missing)}
+            {stonesFor(stage, counted).map((stone) => {
+              const { module, from, to } = stone
+              const grade = module ? grades[module.code] : undefined
+              const tilt = 90 - ((from + to) / 2) * (180 / Math.PI)
+              const label = (
+                <g transform={`rotate(${round(tilt)}) translate(0 ${-middle})`}>
+                  {grade && (
+                    <text className="stone-grade" y="-9">
+                      {grade}
+                    </text>
+                  )}
+                  <text className="stone-code" y={grade ? 13 : 0}>
+                    {module?.code ?? 'Elective'}
+                  </text>
+                </g>
+              )
+              if (!module) {
+                return (
+                  <g className="stone stone-open" key="open">
+                    <path className="stone-face" d={stonePath(inner, outer, stone, 1.5)} />
+                    {label}
+                  </g>
+                )
+              }
+              return (
+                <g
+                  key={module.code}
+                  className="stone"
+                  data-grade={grade}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={describe(module, grades)}
+                  onClick={() => onOpen(module)}
+                  onKeyDown={(event: KeyboardEvent) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    onOpen(module)
+                  }}
+                  onMouseEnter={() => onPoint(module)}
+                  onMouseLeave={() => onPoint(null)}
+                  onFocus={() => onPoint(module)}
+                  onBlur={() => onPoint(null)}
+                >
+                  <path className="stone-face" d={stonePath(inner, outer, stone, 1.5)} />
+                  <path fill="url(#sheen)" d={stonePath(inner, outer, stone, 1.5)} />
+                  <path className="stone-carving" d={stonePath(inner + 4, outer - 4, stone, 5.5)} />
+                  {label}
+                </g>
+              )
+            })}
+            <path className="moulding" d={archPath(inner - 3, 0)} />
           </g>
         )
       })}
+    </svg>
+  )
+}
+
+/** One year's arch on its own, as a heading ornament. */
+export function YearArch({ stage, counted, grades }: { stage: number; counted: Module[]; grades: Grades }) {
+  return (
+    <svg className="year-arch" viewBox="-104 -104 208 112" aria-hidden="true">
+      {stonesFor(stage, counted).map((stone) => (
+        <g
+          key={stone.module?.code ?? 'open'}
+          className={stone.module ? 'stone' : 'stone stone-open'}
+          data-grade={stone.module ? grades[stone.module.code] : undefined}
+        >
+          <path className="stone-face" d={stonePath(74, 100, stone, 1.5)} />
+        </g>
+      ))}
+      <path className="capital" d="M-103 2H-71V8H-103ZM71 2H103V8H71Z" />
     </svg>
   )
 }

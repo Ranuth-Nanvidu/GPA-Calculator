@@ -1,40 +1,59 @@
-/* White marble with green serpentine inlay, after the front of Santa Maria
-   Novella, around a hall painted in lapis and gold leaf. */
+/* A hall painted in lapis and gold leaf, standing on pale marble. */
 :root {
   color-scheme: light dark;
-  --marble: #eff2ee;
-  --panel: #fbfcfa;
-  --serpentine: #1d4a3c;
-  --on-serpentine: #fbfcfa;
-  --ink: #12261f;
-  --ink-soft: #4b6057;
-  --line: #c5d0c8;
+  --marble: #eef0f6;
+  --panel: #ffffff;
+  --ink: #141a3c;
+  --ink-soft: #535c82;
+  --line: #d2d7e8;
+  --accent: #23358a;
   --lapis: #17256e;
+  --lapis-deep: #0e1850;
   --lapis-stone: #2b3f97;
   --lapis-text: #d5ddfa;
-  --gold-a: #ffd877;
-  --gold-b: #e0a83c;
-  --gold-c: #b57d24;
-  --gold-d: #8a5c1e;
+  --gilt: #f0c766;
   --vermilion: #c93420;
-  --on-gold: #1c1204;
-  --floor-light: #eff2ee;
-  --floor-dark: #1d4a3c;
-  --display: Marcellus, 'Palatino Linotype', serif;
+  --display: Quattrocento, 'Palatino Linotype', serif;
   font: 100%/1.5 'Quattrocento Sans', 'Gill Sans', sans-serif;
-  font-variant-numeric: lining-nums;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --marble: #0f1815;
-    --panel: #16221e;
-    --serpentine: #2f6b58;
-    --ink: #e9efe9;
-    --ink-soft: #a5b7ad;
-    --line: #2c3d36;
-    --floor-light: #b9c6bd;
+    --marble: #0b0f2a;
+    --panel: #141a40;
+    --ink: #e9ecf9;
+    --ink-soft: #a9b3da;
+    --line: #2d376b;
+    --accent: #9db0f5;
   }
+}
+
+/* Every graded mark takes its colours from here. */
+[data-grade='A'] {
+  --fill: #ffd877;
+  --on-fill: #1c1204;
+}
+
+[data-grade='B'] {
+  --fill: #e0a83c;
+  --on-fill: #1c1204;
+}
+
+[data-grade='C'] {
+  --fill: #b57d24;
+  --on-fill: #1c1204;
+}
+
+[data-grade='D'] {
+  --fill: #8a5c1e;
+  --on-fill: #ffffff;
+}
+
+[data-grade='E'],
+[data-grade='F'],
+[data-grade='NS'] {
+  --fill: var(--vermilion);
+  --on-fill: #ffffff;
 }
 
 * {
@@ -71,13 +90,13 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.25rem, 5.5vw, 2rem);
-  letter-spacing: 0.06em;
+  font-size: clamp(1.25rem, 5.5vw, 2.125rem);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 h2 {
-  font-size: 1.75rem;
+  font-size: 2rem;
 }
 
 h3 {
@@ -85,39 +104,39 @@ h3 {
 }
 
 a {
-  color: inherit;
-  text-decoration-color: var(--serpentine);
+  color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-b);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 button,
 .button,
-input,
-select {
+input {
   min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border: 1px solid var(--serpentine);
-  border-radius: 0;
+  padding: 0 0.875rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
   background: var(--panel);
   color: var(--ink);
   font: inherit;
 }
 
 button,
-.button,
-select {
+.button {
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 button:hover,
 .button:hover {
-  background: var(--serpentine);
-  color: var(--on-serpentine);
+  background: var(--accent);
+  color: var(--panel);
 }
 
 .button {
@@ -126,8 +145,8 @@ button:hover,
   align-items: center;
 }
 
-.button:focus-within {
-  outline: 3px solid var(--gold-b);
+.button:has(:focus-visible) {
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -153,20 +172,20 @@ button:hover,
   border: 0;
   background: none;
   color: inherit;
+  font-size: 1.0625rem;
   font-weight: 700;
   text-align: left;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 0.2em;
 }
 
 .link:hover {
-  text-decoration-color: currentColor;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .note {
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 .wrap {
@@ -174,31 +193,52 @@ button:hover,
   margin-inline: auto;
 }
 
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-}
-
-.masthead p {
-  color: var(--ink-soft);
-}
-
 .alert {
-  margin-bottom: 1rem;
   padding: 0.75rem 1rem;
   border: 2px solid var(--vermilion);
   background: var(--panel);
 }
 
-/* The hall */
+/* Lapis surfaces: the title, the hall and the top of each dialog */
+
+.masthead,
+.dialog-body > header {
+  --accent: var(--gilt);
+  background: var(--lapis);
+  color: var(--gilt);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem max(1rem, 50% - 38rem) 0.5rem;
+}
+
+.masthead p {
+  color: var(--lapis-text);
+}
+
+.masthead button,
+.dialog-body > header button {
+  background: none;
+  color: var(--gilt);
+}
+
+.masthead button:hover,
+.dialog-body > header button:hover {
+  background: var(--gilt);
+  color: var(--lapis-deep);
+}
+
+.summary {
+  position: relative;
+}
 
 .hall {
   overflow: clip;
-  padding-top: 1.75rem;
-  border-bottom: 6px solid var(--serpentine);
+  padding-top: 1.25rem;
   background: var(--lapis);
 }
 
@@ -221,46 +261,67 @@ button:hover,
 }
 
 .stars {
-  fill: var(--gold-b);
+  fill: #e0a83c;
 }
 
 .vault-wall {
-  fill: var(--lapis);
+  fill: var(--lapis-deep);
 }
 
 .floor-light {
-  fill: var(--floor-light);
+  fill: #eef0f6;
 }
 
 .floor-dark {
-  fill: var(--floor-dark);
+  fill: #4a5da8;
+}
+
+/* The arches come forward from the vanishing point. */
+.arch {
+  animation: approach 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--order) * 90ms);
+}
+
+@keyframes approach {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
 }
 
 .pier {
-  fill: var(--lapis-stone);
-  stroke: var(--lapis);
+  fill: #d9deec;
+}
+
+.capital {
+  fill: var(--gilt);
 }
 
 .pier-label {
-  fill: var(--lapis-text);
-  font-size: 15px;
+  fill: #141a3c;
+  font-size: 14px;
 }
 
 .pier-gpa {
   font-weight: 700;
 }
 
-.stone {
-  cursor: pointer;
-  fill: var(--lapis-text);
+.moulding {
+  fill: none;
+  stroke: var(--gilt);
+  stroke-width: 1.5;
 }
 
-.stone-open {
-  cursor: default;
+.stone {
+  fill: var(--on-fill, var(--lapis-text));
+}
+
+.stone[role] {
+  cursor: pointer;
 }
 
 .stone-face {
-  fill: var(--lapis-stone);
+  fill: var(--fill, var(--lapis-stone));
   transition: fill 0.5s ease-out;
 }
 
@@ -272,13 +333,8 @@ button:hover,
 
 .stone-carving {
   fill: none;
-  stroke: currentColor;
-  stroke-opacity: 0.35;
-  color: var(--lapis-text);
-}
-
-.stone[data-grade] .stone-carving {
-  color: var(--on-gold);
+  stroke: var(--on-fill, var(--lapis-text));
+  stroke-opacity: 0.3;
 }
 
 .stone:hover .stone-carving,
@@ -298,45 +354,17 @@ button:hover,
 
 .stone-grade {
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .stone-code {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
-.stone[data-grade] {
-  fill: var(--on-gold);
-}
-
-.stone[data-grade='A'] .stone-face {
-  fill: var(--gold-a);
-}
-
-.stone[data-grade='B'] .stone-face {
-  fill: var(--gold-b);
-}
-
-.stone[data-grade='C'] .stone-face {
-  fill: var(--gold-c);
-}
-
-.stone[data-grade='D'] .stone-face {
-  fill: var(--gold-d);
-}
-
-.stone:is([data-grade='E'], [data-grade='F'], [data-grade='NS']) .stone-face {
-  fill: var(--vermilion);
-}
-
-.stone:is([data-grade='D'], [data-grade='E'], [data-grade='F'], [data-grade='NS']) {
-  fill: #ffffff;
-}
-
-/* Placed so the figure stands on the hall's horizon, at the vanishing point. */
+/* Placed so the figure stands above the horizon, at the vanishing point. */
 .headline {
   position: absolute;
-  bottom: 31%;
+  bottom: 33%;
   left: 50%;
   color: var(--lapis);
   line-height: 1;
@@ -346,15 +374,15 @@ button:hover,
 }
 
 .headline h2 {
-  font-size: clamp(0.75rem, 2.6cqw, 1.125rem);
+  font-size: clamp(0.75rem, 2.4cqw, 1.125rem);
   letter-spacing: 0.08em;
 }
 
 .gpa {
   display: block;
   font-family: var(--display);
-  font-size: 12.5cqw;
-  line-height: 0.95;
+  font-size: 12cqw;
+  line-height: 1;
 }
 
 @container (max-width: 38rem) {
@@ -364,34 +392,76 @@ button:hover,
   }
 
   .stone-grade {
-    font-size: 34px;
+    font-size: 32px;
     transform: translateY(9px);
   }
 
   .pier-label {
-    font-size: 26px;
+    font-size: 24px;
   }
+
+  .headline {
+    bottom: 32%;
+  }
+
+  .gpa {
+    font-size: 11cqw;
+    line-height: 0.9;
+  }
+}
+
+/* Glazed roundels, after the Della Robbia workshop */
+
+.tondi {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1.25rem 0;
+}
+
+.tondi > div {
+  display: grid;
+  align-content: center;
+  width: min(10.5rem, 50% - 0.75rem);
+  aspect-ratio: 1;
+  padding: 0 0.875rem;
+  border-radius: 50%;
+  outline: 2px solid var(--gilt);
+  outline-offset: 5px;
+  background: radial-gradient(circle at 35% 25%, #4a69c2, #2c459c 75%);
+  box-shadow: 0 0 0 6px var(--lapis-deep);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.tondi .figure {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  line-height: 1.2;
 }
 
 .caption {
   display: grid;
   justify-items: center;
-  gap: 0.375rem;
-  padding-top: 1.5rem;
+  gap: 0.5rem;
+  padding-top: 2rem;
   text-align: center;
 }
 
-.caption > p:first-child {
+.lead {
   font-family: var(--display);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 1rem;
-  font-size: 0.9375rem;
+  gap: 0.25rem 1.125rem;
+  font-size: 0.875rem;
 }
 
 .legend li {
@@ -403,76 +473,24 @@ button:hover,
 .legend i {
   width: 0.875rem;
   height: 0.875rem;
-  border: 1px solid var(--ink);
-  background: var(--lapis-stone);
+  border-radius: 50%;
+  background: var(--fill, var(--lapis-stone));
 }
 
-.legend [data-grade='A'] {
-  background: var(--gold-a);
-}
-
-.legend [data-grade='B'] {
-  background: var(--gold-b);
-}
-
-.legend [data-grade='C'] {
-  background: var(--gold-c);
-}
-
-.legend [data-grade='D'] {
-  background: var(--gold-d);
-}
-
-.legend [data-grade='E'] {
-  background: var(--vermilion);
-}
-
-.facts {
-  display: grid;
-  margin-top: 2rem;
-  border: 3px solid var(--serpentine);
-  background: var(--panel);
-  text-align: center;
-}
-
-.facts > div {
-  padding: 1rem 1.25rem 1.25rem;
-}
-
-.facts > div + div {
-  border-top: 3px solid var(--serpentine);
-}
-
-.facts dd:not(.note) {
+.target {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.25rem;
-  font-family: var(--display);
-  font-size: 2rem;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
 }
 
-.facts small {
-  color: var(--ink-soft);
-  font-size: 1.125rem;
-}
-
-.facts .number-field {
-  position: relative;
-}
-
-.facts .number-field span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.facts input {
-  font-size: 1.375rem;
-  text-align: center;
+.target .number-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
 }
 
 .number-field input {
@@ -484,10 +502,10 @@ button:hover,
 .modules-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin: 3rem 0 1.25rem;
+  gap: 1rem;
+  margin: 4rem 0 1.5rem;
 }
 
 .modules-head input {
@@ -500,63 +518,55 @@ button:hover,
 }
 
 .year {
-  margin-bottom: 1.5rem;
-  border: 3px solid var(--serpentine);
-  background: var(--panel);
-}
-
-.year h3 {
-  padding: 0.75rem;
-  background: var(--serpentine);
-}
-
-/* An inlaid marble roundel. */
-.year h3 span {
-  position: sticky;
-  top: 1rem;
   display: grid;
-  place-content: center;
-  width: 5.5rem;
-  aspect-ratio: 1;
+  gap: 1rem 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.year > header {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-self: start;
+  width: 11rem;
   margin-inline: auto;
-  border-radius: 50%;
-  outline: 1px solid var(--on-serpentine);
-  outline-offset: 4px;
-  background: var(--marble);
-  font-size: 1rem;
-  line-height: 1;
   text-align: center;
 }
 
-.year h3 b {
+.year-arch {
   display: block;
-  font-size: 2.5rem;
-  font-weight: 400;
+  width: 100%;
+}
+
+.year-arch .stone-open .stone-face {
+  stroke: var(--ink-soft);
+}
+
+.year h3 {
+  margin-top: -2.5rem;
+  font-size: 1.375rem;
+}
+
+.year > header p {
+  display: grid;
+  margin-top: 0.875rem;
+}
+
+.year ul {
+  border-top: 3px solid var(--gilt);
+  background: var(--panel);
+  box-shadow: 0 1px 2px rgb(14 24 80 / 0.08), 0 12px 32px -12px rgb(14 24 80 / 0.18);
 }
 
 .module {
   display: grid;
-  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0 1rem;
-  padding: 0.75rem 1rem;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 1.25rem;
 }
 
 .module + .module {
   border-top: 1px solid var(--line);
-}
-
-.module-code {
-  grid-column: 1;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.module-name {
-  display: grid;
-  grid-column: 1;
-  justify-items: start;
 }
 
 .module[data-inactive] .link {
@@ -565,38 +575,76 @@ button:hover,
 }
 
 .elective {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
 .elective input {
   min-height: 0;
   margin: 0;
-  accent-color: var(--serpentine);
+  accent-color: var(--accent);
 }
 
-.grade {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  width: 8rem;
+.grades {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 2.5rem));
+  gap: 3px;
 }
 
-.grade:disabled {
+.grades label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border-radius: 2px;
+  background: var(--fill, var(--marble));
+  color: var(--on-fill, var(--ink-soft));
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.grades label[data-grade] {
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.3), transparent 50%, rgb(0 0 0 / 0.1));
+  font-weight: 700;
+}
+
+.grades label:hover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.grades label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.grades input {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.module[data-inactive] .grades {
+  opacity: 0.45;
+}
+
+.module[data-inactive] .grades label {
+  box-shadow: none;
   cursor: not-allowed;
-  opacity: 0.5;
 }
 
 footer {
   display: grid;
   gap: 0.75rem;
-  margin-top: 2.5rem;
   padding-bottom: 3rem;
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 footer summary {
@@ -617,13 +665,14 @@ dialog {
   width: min(42rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
-  border: 3px solid var(--serpentine);
+  border: 0;
+  border-radius: 2px;
   background: var(--panel);
   color: var(--ink);
 }
 
 dialog::backdrop {
-  background: rgb(12 19 58 / 0.75);
+  background: rgb(8 13 44 / 0.75);
 }
 
 .dialog-body {
@@ -636,11 +685,16 @@ dialog::backdrop {
   z-index: 1;
   top: 0;
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 0 0.75rem;
-  background: var(--panel);
+  margin: 0 -1.5rem 1.25rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 3px solid var(--gilt);
+}
+
+.dialog-body h2 {
+  font-size: 1.5rem;
 }
 
 .dialog-body > h3 {
@@ -682,7 +736,7 @@ table {
 caption {
   padding-bottom: 0.375rem;
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   text-align: left;
 }
 
@@ -690,13 +744,12 @@ table th,
 table td {
   width: 2.5rem;
   padding: 0.25rem;
-  border: 1px solid var(--serpentine);
+  border: 1px solid var(--line);
   text-align: center;
 }
 
 table th {
-  background: var(--serpentine);
-  color: var(--on-serpentine);
+  background: var(--marble);
 }
 
 .points,
@@ -715,40 +768,67 @@ table th {
   font-weight: 700;
 }
 
+.points input {
+  width: 4.25rem;
+}
+
 @media (min-width: 48rem) {
-  .facts {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .facts > div + div {
-    border-top: 0;
-    border-left: 3px solid var(--serpentine);
-  }
-
   .year {
-    display: grid;
-    grid-template-columns: 8.5rem 1fr;
+    grid-template-columns: 11rem 1fr;
   }
 
-  .year h3 {
-    padding: 1.25rem 0;
+  .year > header {
+    position: sticky;
+    top: 1.5rem;
   }
 
   .module {
-    grid-template-columns: 4.5rem 1fr auto;
+    grid-template-columns: 1fr auto;
   }
 
-  .module-name {
+  .grades {
+    grid-template-columns: repeat(7, 2.5rem);
+  }
+}
+
+/* Room for the roundels beside the arches. */
+@media (min-width: 78rem) and (min-height: 40rem) {
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    text-align: center;
+  }
+
+  .masthead div {
     grid-column: 2;
   }
 
-  .grade {
-    grid-row: 1;
-    grid-column: 3;
+  .masthead button {
+    justify-self: end;
+  }
+
+  .tondi > div {
+    width: 10.5rem;
+    position: absolute;
+    top: 2.25rem;
+    left: calc(50% - 37.5rem);
+  }
+
+  .tondi > div + div {
+    right: calc(50% - 37.5rem);
+    left: auto;
+  }
+
+  .tondi {
+    padding: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .arch {
+    animation: none;
+  }
+
   .stone-face {
     transition: none;
   }

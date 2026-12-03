@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { GRADES, type Grade } from '../lib/gpa'
+import { countedModules, creditsEarned, gpa, STAGE_CREDITS, type Grade } from '../lib/gpa'
 import { modules, stages, type Module } from '../lib/modules'
 import type { SavedState } from '../lib/storage'
+import { GradePicker } from './GradePicker'
+import { YearArch } from './Vault'
 
 interface Props {
   state: SavedState
@@ -14,22 +16,21 @@ export function ModuleList({ state, onGrade, onElective, onOpen }: Props) {
   const [query, setQuery] = useState('')
   const search = query.trim().toLowerCase()
   const matches = modules.filter((m) => `${m.code} ${m.title}`.toLowerCase().includes(search))
+  const counted = countedModules(modules, state.electives)
 
   const row = (module: Module) => {
     const { code, title, credits, semester, electiveGroup } = module
     const chosen = !electiveGroup || state.electives[electiveGroup] === code
-    const grade = state.grades[code]
     return (
       <li key={code} className="module" data-inactive={!chosen || undefined}>
-        <span className="module-code">{code}</span>
-        <div className="module-name">
+        <div>
           <button type="button" className="link" onClick={() => onOpen(module)}>
             {title}
           </button>
-          <span className="note">
-            {credits} credits, starts in semester {semester}
+          <p className="note">
+            {code}, {credits} credits, starts in semester {semester}
             {!module.countsTowardsAward && ', not counted in GPA'}
-          </span>
+          </p>
           {electiveGroup && (
             <label className="elective">
               <input
@@ -42,18 +43,13 @@ export function ModuleList({ state, onGrade, onElective, onOpen }: Props) {
             </label>
           )}
         </div>
-        <select
-          className="grade"
-          aria-label={`Grade for ${code} ${title}`}
-          value={grade ?? ''}
+        <GradePicker
+          label={`Grade for ${code} ${title}`}
+          name={`grade-${code}`}
+          value={state.grades[code]}
           disabled={!chosen}
-          onChange={(event) => onGrade(code, (event.target.value || null) as Grade | null)}
-        >
-          <option value="">Not graded</option>
-          {GRADES.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
+          onChange={(grade) => onGrade(code, grade)}
+        />
       </li>
     )
   }
@@ -61,7 +57,10 @@ export function ModuleList({ state, onGrade, onElective, onOpen }: Props) {
   return (
     <section className="wrap" aria-labelledby="modules-title">
       <div className="modules-head">
-        <h2 id="modules-title">Modules</h2>
+        <div>
+          <h2 id="modules-title">Modules</h2>
+          <p className="note">Choose a grade to add it. Choose it again to remove it.</p>
+        </div>
         <input
           type="search"
           aria-label="Search modules"
@@ -72,16 +71,23 @@ export function ModuleList({ state, onGrade, onElective, onOpen }: Props) {
       </div>
       {!matches.length && <p className="empty">No modules match “{query}”.</p>}
       {stages.map((stage) => {
-        const inStage = matches.filter((m) => m.stage === stage)
-        if (!inStage.length) return null
+        const visible = matches.filter((m) => m.stage === stage)
+        if (!visible.length) return null
+        const inStage = counted.filter((m) => m.stage === stage)
+        const average = gpa(inStage, state.grades, state.points)
         return (
           <section key={stage} className="year">
-            <h3>
-              <span>
-                Year <b>{stage}</b>
-              </span>
-            </h3>
-            <ul>{inStage.map(row)}</ul>
+            <header>
+              <YearArch stage={stage} counted={counted} grades={state.grades} />
+              <h3>Year {stage}</h3>
+              <p>
+                {average !== null && <strong>GPA {average.toFixed(2)}</strong>}
+                <span className="note">
+                  {creditsEarned(inStage, state.grades)} of {STAGE_CREDITS} credits
+                </span>
+              </p>
+            </header>
+            <ul>{visible.map(row)}</ul>
           </section>
         )
       })}
