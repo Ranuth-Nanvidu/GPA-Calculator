@@ -1,0 +1,1818 @@
+{
+  "courseUrl": "https://rgu.akarisoftware.com/index.cfm/page/course/cuid/cmide6rve5xgcx3o1cjktp1oz",
+  "fetchedOn": "2026-12-03",
+  "modules": [
+    {
+      "code": "CM1601",
+      "title": "Programming Fundamentals",
+      "stage": 1,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 30,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To introduce processes associated with problem solving using a programming platform. To introduce programming logic, algorithms and coding for computational problem solving using high level programming languages.",
+      "outcomes": [
+        "Present competence in the algorithmic approach to problem solving.",
+        "Apply fundamental programming concepts using a high-level programming language.",
+        "Implement robust, maintainable programs that use object-orientated analysis and design principles.",
+        "Apply alternative code constructs for a given use case study on an intelligent application."
+      ],
+      "requisites": "",
+      "content": "Software development life cycle. The software development process: an analysis of the problem, design, implementation and testing and debugging. Introduction to programming languages. Programming fundamentals: program structure, data types, variables, expressions, and assignment. Program control statements: if, else, logical operators, assignment operators, conditional operators and arithmetic operators. Program repetition statements: while and for loops. Working with Strings. Input and output. File handling. Exception handling. Collections: arrays, lists, tuples, sets, dictionaries and enumerations. Using functions: logic and pseudo code, modular decomposable code. Object oriented Concepts: classes and objects, abstraction and encapsulation. Tools and techniques for sharing software solutions. Version control. Code optimization.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Report",
+          "weighting": 40,
+          "outcomes": "1,3",
+          "description": "An individual report evidencing algorithmic approach, design diagrams, implementation, maintenance and testing for a given case study of an intelligent application consisting of two inter-linked programs."
+        },
+        {
+          "category": "Practical Examination",
+          "type": "Practical skills assessment",
+          "weighting": 60,
+          "outcomes": "2,4",
+          "description": "A practical skills assessment on applying alternative coding constructs to improve existing code with additional features, fixing runtime errors, identify and fix logic errors and explaining the code adaptations for an implemented intelligent application."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on a 40% weighting for Coursework and 60% weighting for Practical Examination. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Coursework",
+        "rows": "Practical Examination",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "D",
+            "D",
+            "E",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "F",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 156
+        },
+        {
+          "type": "Contact",
+          "hours": 144
+        }
+      ],
+      "reading": [
+        {
+          "text": "Gaddis, T. (2015), Starting out with Phython, 4th.",
+          "url": null
+        },
+        {
+          "text": "PearsonBerry, P. (2017), Head First Python: A Brain-Friendly Guide, 2nd. O'Reilly.",
+          "url": null
+        },
+        {
+          "text": "Media.Freeman, E. (2018), . Head First Learn to Code: A Learner's Guide to Coding and Computational Thinking., 1st. O'Reilly Media.",
+          "url": null
+        },
+        {
+          "text": "Shaw, Z. (2017), Learn Python the Hard Way: A Very Simple Introduction to the Terrifying Beautiful World of Computers and Code, 1st. Addison-Wesley Professional.",
+          "url": null
+        },
+        {
+          "text": "White, M. (2018), Mastering Python: Machine Learning, Data Structures, Django, Object Orientated Programming and Software Engineering, 1st. CreateSpace Independent Publishing Platform.",
+          "url": null
+        },
+        {
+          "text": "Website., Python. Python Tutorials Point",
+          "url": null
+        },
+        {
+          "text": "Website., Tutorials Point. Python Programming",
+          "url": null
+        },
+        {
+          "text": "Website., YouTube. Learn to Program",
+          "url": "https://www.youtube.com/watch?v=nwjAHQERL08&&list=PLGLfVvz_LVvTn3cK5e6LjhgGiSeVlIRwt&=&index=1"
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/16248"
+    },
+    {
+      "code": "CM1603",
+      "title": "Database Systems",
+      "stage": 1,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To provide the fundamental principles, theory and methods underpinning relational database management system (RDBMS) technologies.",
+      "outcomes": [
+        "Describe underlying theory and principles of relational database management system (RDBMS).",
+        "Apply database design and modelling methods for a given business case study.",
+        "Employ SQL as a data definition and data manipulation language and to query a relational database.",
+        "Implement a relational database using a query language with a suitable interface."
+      ],
+      "requisites": "",
+      "content": "Introduction to RDBMS (traditional file systems vs RDBMS, characteristics of RDBMS, evolution and future of database systems). The relational model: entities, relations, attributes, multiplicities and key constraints. Conceptual and logical modelling using normalisation techniques with different types of integrity constraints. SQL: data definition, data manipulation and data control language. New trends in data storage.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Connoly, T. and Begg, C. (2014), Database Systems - A Practical Approach to Design, Implementation and Management, 6th. Addison-Wesley.",
+          "url": null
+        },
+        {
+          "text": "Elmasri, R. and Navathe, S. (2015), Fundamentals of Database Systems, 7th. Addison-Wesley..",
+          "url": null
+        },
+        {
+          "text": "Feuerstein, S. (2014), Oracle PL/SQL Programming, O'Reilly.",
+          "url": null
+        },
+        {
+          "text": "Kleppmann, M. (2017), Database Principles and Design. Cengage Learning Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems.",
+          "url": null
+        },
+        {
+          "text": "Meier, A. and Kaufmann, M. (2019), SQL and NoSQL Databases: Models, Languages, Consistency Options and Architectures for Big Data Management.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11133"
+    },
+    {
+      "code": "CM1604",
+      "title": "Computer System Fundamentals",
+      "stage": 1,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To introduce principle components of a computer-based system and to explain how they work, function and interact with each other.",
+      "outcomes": [
+        "Describe basic functions of computer hardware components and how these components work together.",
+        "Apply modern operating systems in terms of structure, core functionality and its interactions with computer hardware and user processes",
+        "Acquire practical skills in navigating and managing a CLI-based system.",
+        "Exercise commands or scripts that involve the management of concurrent processes.",
+        "Implement an IP address configuration and have an awareness of network sub-netting functions"
+      ],
+      "requisites": "",
+      "content": "Number Systems, IEEE 754 Standard, Standard character codes, Introduction computer hardware components, functions of an operating system (Memory Management and Process Management), File Management (Directory Structure, File Protection, Partition Tables and File System), FAT File System, Disk sector 0, Partition Section 0, Computer Network Models (OSI and TCP/IP), Network Types (LAN, WAN and Intranet), Network Topologies (ring, bus and star, Network protocols (TCP/IP), Network Components, media types (wire, pair, coaxial cable, fiber optics, microwave, radio frequency and infra-red), Network hardware (router, hub and gateway), IP addressing, Introduction to Linux, Terminal basics, Basic commands, File navigation, Linux System Administration, File permissions, User management, Process monitoring.",
+      "assessments": [
+        {
+          "category": "Examination",
+          "type": "Written exam",
+          "weighting": 100,
+          "outcomes": "1,2,3,4,5",
+          "description": "Examination."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Dale, N. and Lewis, J. (2012), Computer Science Illuminated, 5th.",
+          "url": null
+        },
+        {
+          "text": "Jones and Bartlett Publishers.Carrier, B. (2005), File System Forensic Analysis, Pearson Education.",
+          "url": null
+        },
+        {
+          "text": "Tanenbaum, A. (2010), Computer Networks, 5th. Pearson.",
+          "url": null
+        },
+        {
+          "text": "Joy, M., Jarvis, S. and Luck, M. (2010), Introducing Unix and Linux.",
+          "url": null
+        },
+        {
+          "text": "Palgrave MacMillanAta, E. (2017), . Computer Systems: Digital Design, Fundamentals of Computer Architecture and Assembly Language, Springer.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/15691"
+    },
+    {
+      "code": "CM1606",
+      "title": "Computational Mathematics",
+      "stage": 1,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 30,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To provide background knowledge in mathematical concepts, terminology and notations required for problem solving in artificial intelligence (AI) and data science (DS).",
+      "outcomes": [
+        "Present the knowledge associated with the mathematical theorems for AI and DS using notations and proofs to formulate AI and DS related problems.",
+        "Apply loss/cost/objective functions to critically analyse their minimisation/maximisation properties.",
+        "Apply a range of statistical distribution models and hypothesis testing to real-world problems.",
+        "Present data in order to infer helpful insights about data collections."
+      ],
+      "requisites": "",
+      "content": "Logic, Set Theory, Relations, Functions, Logarithms, Probability, Modular Arithmetic, Matrices, Calculus and Linear Algebra: Vectors, Tensor Operations, Data Analysis, Conditional Probability, Discrete Distributions, Continuous Probability Distributions, Inferential Statistics (Linear Regression, Normal Distribution, Binominal Distribution), Hypothesis Testing. Analysis of Variance. Maths and statistics coding platforms; Python and R Studio.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 60,
+          "outcomes": "3,4",
+          "description": "Coursework assignment for statistical data analytics."
+        },
+        {
+          "category": "Examination",
+          "type": "Written exam",
+          "weighting": 40,
+          "outcomes": "1,2",
+          "description": "Examination on maths for data science."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on a 40% weighting for Examination and 60% weighting for Coursework. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Examination",
+        "rows": "Coursework",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "D",
+            "D",
+            "E",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "F",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 204
+        },
+        {
+          "type": "Contact",
+          "hours": 96
+        }
+      ],
+      "reading": [
+        {
+          "text": "Stroud, KA. (2009), Foundation Mathematics, Palgrave MacMillan.",
+          "url": null
+        },
+        {
+          "text": "Bruce, A. and Bruce, P. (2020), Practical Statistics for Data Scientists, O'Reilly.",
+          "url": null
+        },
+        {
+          "text": "Grossman, P. (2008), Discrete Mathematics for Computing.",
+          "url": null
+        },
+        {
+          "text": "Palgrave MacMillan.Strang, G. (2016), Introduction to Linear Algebra, 5th. Wellesley-Cambridge Press.",
+          "url": null
+        },
+        {
+          "text": "Lipschutz, S. (1998), Schaum's Outline of Set Theory and Related, 2nd. McGraw-Hill Education.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11136"
+    },
+    {
+      "code": "CM1607",
+      "title": "English Communication Skills",
+      "stage": 1,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": false,
+      "level": "Level 7",
+      "aim": "To provide a solid foundation in English communication needed for university studies, to develop students' confidence and ability to communicate effectively in English as their working language using reading, writing, speaking and listening skills.",
+      "outcomes": [
+        "Employ suitable grammar and vocabulary for an academic setting as well as real-world.",
+        "Present the ability to write grammatically correct essays, letters and other forms of writing to an academic standard.",
+        "Present suitable slides with a clear, concise layout, displaying professional presentation techniques and suitable listening skills.",
+        "Apply reading techniques like skimming, scanning and summarising to demonstrate the ability to read."
+      ],
+      "requisites": "",
+      "content": "Remedial English/Grammar and study of vocabulary .Oral Communication: in-class discussions, speeches, debates, presentations and general conversation.Written Communication: essays, emails, articles, abstracts and brief reports.Specialist Writing: report writing, descriptive writing, technical and scientific writing.Group Discussions: turn-taking and conducting meetings.Presentation Techniques: formal and informal presentations (group or individual).Reading \\Techniques; skimming, scanning and extensive reading and reading for understanding (comprehension).Listening: for important information and for specific information.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 50,
+          "outcomes": "2,4",
+          "description": "An individual written essay assessing students’ written language proficiency."
+        },
+        {
+          "category": "Practical Examination",
+          "type": "Oral assessment and presentation",
+          "weighting": 50,
+          "outcomes": "1,3",
+          "description": "A live oral presentation assessing students’ spoken language and communication skills."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on a 50% weighting for the coursework and 50% weighting for the practical examination. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Coursework",
+        "rows": "Practical Examination",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "A",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Contact",
+          "hours": 48
+        },
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        }
+      ],
+      "reading": [
+        {
+          "text": "Cottrell, S. (2003), The Study Skills handbook, 2nd. Palgrave MacMillan.",
+          "url": null
+        },
+        {
+          "text": "Greetham, B. (2001), How to Write Better Essays, Palgrave MacMillan.",
+          "url": null
+        },
+        {
+          "text": "Harvard Business School. (2007), Giving Presentation: Expert Solutions to Everyday Challenges, Harvard Business Review Press.",
+          "url": null
+        },
+        {
+          "text": "Marshall, C. (2018), Technical Writing for Business People, BCS.",
+          "url": null
+        },
+        {
+          "text": "Website., BBC. (2020), Learning English",
+          "url": "https://www.bbc.co.uk/learningenglish/"
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/16748"
+    },
+    {
+      "code": "CM1602",
+      "title": "Data Structures and Algorithms for Artificial Intelligence",
+      "stage": 1,
+      "semester": 2,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To provide the theory of algorithms and data structures, to evaluate their performance using complexity analysis theory and to apply algorithms and data structures to real-world problems.",
+      "outcomes": [
+        "Describe the fundamental concepts of algorithms and data structures.",
+        "Select algorithms and data structures using the theory of complexity analysis (for performance).",
+        "Apply appropriate data structures given real-world problem to meet requirements of programming language API's.",
+        "Implement algorithms and data structures to real world AI applications"
+      ],
+      "requisites": "",
+      "content": "Introduction to fundamentals of algorithms. Analysis of algorithms, including asymptotic analysis, upper, lower and average boundary analysis (best, worst and average case)and order of growth classifications (constant, logarithmic, linear, linearithmic, quadratic, cubic and exponential). Basic sorting and searching algorithms. Graph algorithms, Data structures: Array, Linked Lists, Stack, Queue, Trees, Maps, Sets and Lists.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Cormen, T. (2009), Introduction to Algorithms, 3rd. MIT Press.",
+          "url": null
+        },
+        {
+          "text": "Skiena, S. (2008), The Algorithm Design Manual, 2nd. Springer.",
+          "url": null
+        },
+        {
+          "text": "Sedgewick, R. (2011), Algorithms in Java, 4th. Addison-Wesley Professional.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11132"
+    },
+    {
+      "code": "CM1605",
+      "title": "Web Technology",
+      "stage": 1,
+      "semester": 2,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 7",
+      "aim": "To provide students with the skills and understanding needed to develop web-based solutions for real world problems and scenarios.",
+      "outcomes": [
+        "Describe web application architectures and organisation of websites.",
+        "Apply programming techniques for interactive web application development.",
+        "Apply user experience design methods for interactive web applications.",
+        "Implement an integrated web-based solution, including a range of web technologies and data sources, for a real-world problem."
+      ],
+      "requisites": "",
+      "content": "Overview of web technologies - internet communications, web application architectures, web servers, information retrieval with search engines and browsers.Client side scripting - HTML/JavaScript and other related tools. Web design adn styling. Web UI/UX - HCI principles, Navigation and usability guidelines of web design and web accessibility standards.Web integration with suitable data sources.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Duckett, J. (2011), HTML & CSS: Design and Build Websites.",
+          "url": null
+        },
+        {
+          "text": "John Wiley & Sons.Duckett, J. (2014), JavaScript & jQuery: Interactive Front-End Web Development, John Wiley & Sons.",
+          "url": null
+        },
+        {
+          "text": "Dionisio, JD. and Toal, R. (2012), Programming with JavaScript: Algorithms and Applications for Desktop and Mobile Browsers..",
+          "url": null
+        },
+        {
+          "text": "Jones and Bartlett Learning.Pickering, H. (2019), Inclusive Components: Accessible Web Interfaces, Piece by Piece, Smashing Magazine.",
+          "url": null
+        },
+        {
+          "text": "Watson, L. et al. (2015), Practical Approaches for Designing Accessible Websites, Smashing Magazine.",
+          "url": null
+        },
+        {
+          "text": "Webiste",
+          "url": "https://www.w3schools.com/"
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11135"
+    },
+    {
+      "code": "CM2601",
+      "title": "Object Oriented Development",
+      "stage": 2,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To develop programming code using the Object-Oriented paradigm (OO) and to apply OO concepts to model and implement a software solution for a given real-world problem.",
+      "outcomes": [
+        "Undertake a programming task using OO concepts.",
+        "Plan software using UML diagrams associated with OO concepts.",
+        "Use advanced OO constructs to improve software designs.",
+        "Use an OO software artefact for a given real-world programming problem."
+      ],
+      "requisites": "CM1601 or equivalent.",
+      "content": "Classes and objects: attributes and operations, constructors, access specifiers and non-access specifiers, return types. Operator overloading and conversions. Object oriented programming principles: abstraction, encapsulation, inheritance and polymorphism, abstract classes and interfaces. I/O streams and file handling. Advanced programming features: exception-handling mechanisms, concurrent programming mechanisms. Object oriented design principles and patterns using suitable modeling tools. Version control Standards and Best Practice Guides, Database Connectivity.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Horstmann, C. (2013), Big Java: Late Objects, 1st. John Wiley.",
+          "url": null
+        },
+        {
+          "text": "Liang, Y. D. (2017), Introduction to Java Programming and Data Structures, Comprehensive Version, 11th. Pearson.",
+          "url": null
+        },
+        {
+          "text": "Deitel, P. and Deitel, H. (2017), Java How to Program, Early Objects, 11th. Prentice Hall.",
+          "url": null
+        },
+        {
+          "text": "Sommerville, I. (2015), Software Engineering, 10th. Pearson.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11186"
+    },
+    {
+      "code": "CM2603",
+      "title": "Data Science Group Project",
+      "stage": 2,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 30,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To provide a broad range of technical and non-technical knowledge and skills needed for the role of a data scientist in the computing and IT industries.",
+      "outcomes": [
+        "Compare contemporary software development methodologies, project management methodologies, quality assurance standards, methodologies, data security, and governance related to innovation and marketing forproducing Data Science software.",
+        "Use a suitable software development methodology to meet a designated set of requirements using appropriate languages and tools.",
+        "Use skills necessary to collaborate within a team on a software development project.",
+        "Show an analysis of the user centered design process, cognitive aspects, research methods, modelling and prototyping used to produce applications related to Data Science with a reflection on legal, ethical, professional, security, and social issues."
+      ],
+      "requisites": "CM1601 or equivalent, CM1602 or equivalent, CM1605 or equivalent and CM1603 or equivalent.",
+      "content": "Requirements Engineering Process: elicitation, modeling, analysis and negotiation, documentation, validation and management. Analysis and Modeling: Use-case analysis; requirements classification; requirements prioritization. UML based analysis and design. Software development methodologies. HCI: User Centered Design Process. Prototyping (low and high fidelity). The project management process, including configuration and version control systems, planning, and software documentation. Practical work will include engagement with current project management tools. Group Project Development and Reflection. Project management. Software Testing and Quality Assurance. Innovation and Entrepreneurship: Startup Mechanics and Startup processes - Prototype to Market - scaling the Manufacturing Process. Branding and Public Relations, Marketing. Financial Aspects. Risk assessment. Legal Aspects with Patents and Intellectual Property.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 30,
+          "outcomes": "1,2",
+          "description": "Group collaborative Coursework that will produce a Project Proposal document and a Requirement Specification Prototype document which Requirements Elicitation and Design components."
+        },
+        {
+          "category": "Coursework",
+          "type": "Report",
+          "weighting": 70,
+          "outcomes": "3,4",
+          "description": "Group collaborative Coursework that will comprise of the following deliverables; * Prototype * Group Report with; test results, reflection on LEPSI and an Individual Logbook, Individual review and a reflective statement. The coursework will be evaluated via a Group presentation where the students need to demonstrate a Minimum Viable Product (MVP)."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on a 30% weighting for Coursework 1 and a 70% weighting for Coursework 2. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Coursework 1",
+        "rows": "Coursework 2",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "B",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "D",
+            "D",
+            "E",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "F",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 204
+        },
+        {
+          "type": "Contact",
+          "hours": 96
+        }
+      ],
+      "reading": [],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11188"
+    },
+    {
+      "code": "CM2604",
+      "title": "Machine Learning",
+      "stage": 2,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To provide a theoretical underpinning of a range of established machine learning (ML) algorithms with focus on implications of real-world deployment.",
+      "outcomes": [
+        "Use a dataset for ML using data and feature engineering methods applied to a real-world data collection.",
+        "Practice the theory including statistical and mathematical underpinning of a range of ML algorithms.",
+        "Use ML evaluation methodologies to compare and contrast supervised and un-supervised ML algorithms using an established machine learning framework.",
+        "Adapt the ethical, social, professional and legal issues associated with collecting /creating datasets and use of machine learning models in the real-world."
+      ],
+      "requisites": "CM1606, CM1601 or equivalents.",
+      "content": "Data cleansing, missing values handling , stemming, lemming, encoding of textual data, recognition of independent / dependent variables, over fitting, under-fitting, dimensionality reduction. Supervised Learning Techniques: Regression techniques, Bayer's theorem, Naïve Bayer's, SVM, Decision Trees and Random Forest. Un-supervised Learning Techniques: Clustering, K-Means clustering, Association Mining, Apriori. Ensemble Techniques: Ada-Boost, Bagging, Stacking. Evaluation and Testing mechanisms: Precision, Recall, F-Measure, Confusion Matrices, ROC, AUC. Data Protection Act, BCS Code of conduct, Ethical Principles.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Geron, A. (2020), Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems, O'Reilly.",
+          "url": null
+        },
+        {
+          "text": "Han, J. and Kamber, M. (2006), Data Mining: Concepts and Techniques, 2nd. Morgan Kaufmann.",
+          "url": null
+        },
+        {
+          "text": "Bishop, C. (2007), Pattern Recognition and Machine Learning, Springer Verlag.",
+          "url": null
+        },
+        {
+          "text": "Provost, F. and Fawcett, T. (2013), Data Science for Business, O'Reilly Media.",
+          "url": null
+        },
+        {
+          "text": "Tan, P., Steinbach, M. and and Kumbar, V. (2005), Introduction to Data Mining, Addison-Wesley.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11189"
+    },
+    {
+      "code": "CM2607",
+      "title": "Advanced Mathematics for Data Science",
+      "stage": 2,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To introduce advanced mathematical concepts and functions together with illustrative artificial intelligence (AI) and data science (DS) applications.",
+      "outcomes": [
+        "Practice advanced mathematical ideas clearly in written form, and place them within the context of their history and applications to Artificial Intelligence (AI) and Data Science (DS).",
+        "Use differentiation and integration equations to solve problems in AI and DS.",
+        "Use theories of sequences and series to identify bounded functions.",
+        "Convert mathematical functions into programmable code."
+      ],
+      "requisites": "CM1606 or equivalent.",
+      "content": "Differentiation: Single variable functions, Differentiation, Definitions only for basic functions, rules and properties, Composition of functions and partial derivatives, Higher order derivatives.Integration: Definition and Rules with properties, partial fractions and definite and indefinite integrationsApplication: Finding area under the curves.Sequences and Series: Definition and examples of sequences, Series and the sequence of terms of a series, Arithmetic progressions, Geometric progressions, The sum to infinity of a series and the convergence and divergence of series. Discrete cosine transform and fourier transform family.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Stroud,K.A. and Booth, D.J. (2013), Engineering mathematics, 7th.",
+          "url": null
+        },
+        {
+          "text": "S. Chand PublishingKreyszig, E. (2011), Advanced Engineering Mathematics, 10th.",
+          "url": null
+        },
+        {
+          "text": "J Wiley.Hamilton, D. (2018), Calculus 1 - Differentiation and Integration, Hamilton Education.",
+          "url": null
+        },
+        {
+          "text": "Guides.McMullen, C. (2018), Essential Calculus Skills Practice Workbook with Full Solutions..",
+          "url": null
+        },
+        {
+          "text": "Zishka Publishing.Jay Dawani. (2020), Hands-On Mathematics for Deep Learning: Build a solid mathematical foundation for training efficient deep neural networks, Packt Publishing.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11192"
+    },
+    {
+      "code": "CM2602",
+      "title": "Artificial Intelligence",
+      "stage": 2,
+      "semester": 2,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To introduce key concepts of artificial intelligence (AI) (such as search, reasoning and knowledge representation, planning, and learning) needed to develop applications of intelligent systems.",
+      "outcomes": [
+        "Practice intelligent problem-solving methods and their applications underpinned by AI's philosophical and cognitive theory.",
+        "Compare reasoning and knowledge representation strategies used in Artificial Intelligence",
+        "Practice suitable search techniques related to AI problem solving.",
+        "Distinguish legal, ethical, and professional issues in the context of intelligent systems solutions for real-world applications."
+      ],
+      "requisites": "CM1602 or equivalent.",
+      "content": "Introduction to AI, its history, philosophy and cognitive influence.Agents: rational agency, logical agents, agent architectures and cooperation.Search: uninformed and informed search, constraint satisfaction problems, games.Planning: partial order planning, conditional planning, monitoring and re-planning.Knowledge Representation: logic, rules, frames, semantic networks (ontologies), description logic (Propositional logic, First order predicate logic, Fuzzy logic).",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Russell, S. and Norvig, P. (2010), Artificial Intelligence: A Modern Approach, 3rd.",
+          "url": null
+        },
+        {
+          "text": "Prentice Hall.Luger, G.F. (2009), Artificial Intelligence: Structures and Strategies for Complex Problem Solving, 6th. Addison Wesley.",
+          "url": null
+        },
+        {
+          "text": "Millington, I. (2019), Artificial Intelligence for Games, 3rd.",
+          "url": null
+        },
+        {
+          "text": "CRC Press.Bourg, D. (2004), AI for Game Developers: Creating Intelligent Behaviour in Games.",
+          "url": null
+        },
+        {
+          "text": "O'Reilly.Buckland, M. (2004), Programming Game AI by Example, Wordware Publishing.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11187"
+    },
+    {
+      "code": "CM2605",
+      "title": "Simulation and Modeling Techniques",
+      "stage": 2,
+      "semester": 2,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To introduce the process of designing models of existing or proposed real-world systems and how to use these models to perform simulations that allow for predictions about the future behavior of the system. Students will also gain a solid understanding of probabilistic data modeling, interpretation, and analysis for solving practical problems more generally in computer science, business and finance, economics and engineering, and daily life.",
+      "outcomes": [
+        "Adapt probabilistic modelling techniques and stochastic processes for simulation problems.",
+        "Use probability concepts with respect to univariate and multivariate distributions for solving real world problems.",
+        "Compare appropriate techniques for random number generation to simulate real-world processes.",
+        "Write an optimised mathematical model with a computational tool for outcome prediction."
+      ],
+      "requisites": "CM1606 and CM1601 or equivalents.",
+      "content": "Importance of modeling, real-world examples of modeling problems, modeling process, model equations, estimation of model parameters, computational modeling using suitable tools, central limit theorem, Chebyshev inequality, exponential, Gamma and Beta distributions with applications, Multivariate normal probability distribution, variance-covariance matrices, sampling distribution, Generating random variables, Markov, HMM, Monte Carlo method and stochastic processes.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual Coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Jain, R. (2015), Art of Computer Systems Performance Analysis: Techniques for Experimental Design Measurements Simulation and Modeling, 2nd. Wiley.",
+          "url": null
+        },
+        {
+          "text": "Van Landeghem, D. (2000), Simulation and Modelling: Enablers for a Better Quality of life, SCS Europe.",
+          "url": null
+        },
+        {
+          "text": "Zeigler B, Muzy A, Kofman E. (2018), Theory of Modeling and Simulation: Discrete Event & Iterative System Computational Foundations, 3rd.",
+          "url": null
+        },
+        {
+          "text": "Zhang L, Bernard P, Zeigler and Yuanjun L. (2019), Model Engineering for Simulation.",
+          "url": null
+        },
+        {
+          "text": "Tolk T., Oren T. (2017), The Profession of Modeling and Simulation: Discipline, Ethics, Education, Vocation, Societies, and Economics.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11190"
+    },
+    {
+      "code": "CM2606",
+      "title": "Data Engineering",
+      "stage": 2,
+      "semester": 2,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 8",
+      "aim": "To provide mechanisms and interface to platforms that facilitate the flow and access of information needed to harvest big data, by developing necessary understanding to organise datasets, create accurate models, along with design and development of platforms to be used as business frameworks.",
+      "outcomes": [
+        "Practice data engineering design principles, practices and standards for managing big data.",
+        "Compare methodologies that are at the forefront in data cleaning, organisation and integration following industry standard practises while adhering to relevant data security, access controls and data governance regulations.",
+        "Plan a Cloud Based process (AWS), for a data engineering task.",
+        "Practice Consistency, Availability and Partition Tolerance (CAP) theorem and it’s utility in developing different types of databases.",
+        "Undertake an Extract Transform and Load (ETL/ELT) process, tailored to specific data science requirement."
+      ],
+      "requisites": "CM1603 or equivalent.",
+      "content": "Introduction to Data Engineering, Technologies and Tools to be used. OLTP Concepts: Design Methodologies, Normalization, Difference between OLTP and OLAP.Data Warehousing and OLAP Concepts.Introduction to Data Warehousing (Comparison with other DBs, Design and Schemas, Data cube and OLAP operations, FACT tables, KPI, Extending to OLAM).ETL Techniques: ETL Introduction, Extraction, Transformation - Cleaning and Conforming Data, Loading to Data platforms, Scheduling and Construction Process.Data Pipelines: Introduction to Data Pipeline, Automation, Optimizations and Scalability of data pipelines. Modern Trends: Real Time Analysis, Data Lake, Self Service Data Platform, OnPrem(HDFS) vs Cloud Platforms (AWS, GCP and Azure mainly).",
+      "assessments": [
+        {
+          "category": "Examination",
+          "type": "Written exam",
+          "weighting": 100,
+          "outcomes": "1,2,3,4,5",
+          "description": "Examination."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Kimball, R. and Ross, M. (2013), The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd. John Wiley & Sons Inc.",
+          "url": null
+        },
+        {
+          "text": "Silvers, F. (2008), Building and Maintaining a Data Warehouse, CRC Press.",
+          "url": null
+        },
+        {
+          "text": "Inmon, W., Strauss, D. and Neushloss, G. (2008), DW 2.0: The Architecture for the Next Generation of Data Warehousing (Morgan Kaufman Series in Data Management Systems, 1st. Morgan Kaufmann.",
+          "url": null
+        },
+        {
+          "text": "Kimball, R., Caserta, J. (2007), The Data Warehouse ETL Toolkit: Practical Techniques for Extracting, Cleaning, Conforming, and Delivering Data.",
+          "url": null
+        },
+        {
+          "text": "Wiley.Inmon, B.. (2016), Data Lake Architecture: Designing the Data Lake and Avoiding the Garbage Dump, Technics Publications.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/16749"
+    },
+    {
+      "code": "CM3604",
+      "title": "Deep Learning",
+      "stage": 3,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 9",
+      "aim": "To provide theoretical and practical experience to train, test and deploy deep learning models using production ready state-of-the-art deep learning frameworks.",
+      "outcomes": [
+        "Review a range of deep learning architectures for a given learning problem.",
+        "Experiment with a deep neural net architecture for a range of problems (both structured and unstructured).",
+        "Formulate a neural model by selecting relevant functions and parameters using a state-of-the-art python framework.",
+        "Experiment with transfer learning to enhance deep learning models for cross-domain applications."
+      ],
+      "requisites": "CM1606, CM2602, CM2604 and CM2607 or equivalents.",
+      "content": "Deep learning framework: Any suitable framework such as Tensorflow, Keras, PyTorch etc.Supervised architectures: Feedforward nets, Recurrent nets, Convolutional neural nets for images and LSTMs for sequence data (textual content). Unsupervised architectures: autoencoders , variational autoencoders, generative adversarial networks; Model weighting mechanisms such as hard and soft attention as well as self attention.Meta learners: deep metric learners like siamese networks, matching networks, model agnostic learners.Zero-shot and few-shot learning paradigms and importance of transfer learning for model adaptation.Role of ethics and transparency in deep learning.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Geron, A.. (2019), Hands-on Machine Learning with Scikit-Learn and TensorFlow, 2nd. O?Reilly.",
+          "url": null
+        },
+        {
+          "text": "Ameisen, E.. (2020), Building Machine Learning Powered Applications: Going from Idea to Product., O?Reilly..",
+          "url": null
+        },
+        {
+          "text": "Goodfellow, I. , Bengio, Y. and Courville, A. (2016), Deep Learning.",
+          "url": null
+        },
+        {
+          "text": "MIT PressBishop, C. (2007), Pattern Recognition and Machine Learning, Springer-Verlag.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11260"
+    },
+    {
+      "code": "CM3606",
+      "title": "Industrial Placement",
+      "stage": 3,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 90,
+      "countsTowardsAward": true,
+      "level": "Level 9",
+      "aim": "To provide relevant work experience to develop knowledge, understanding and transferable skills and professional behaviours pertaining to the course with a view to maximise employability prospects.",
+      "outcomes": [
+        "Demonstrate skills, attitudes and behaviours appropriate to the workplace, including, but not limited to, technical skills, communication skills, planning and organisational skills and personal and professional skills.",
+        "Demonstrate the theories, models, concepts and principles acquired during the course to the workplace.",
+        "Review their own strengths and weaknesses as computing professionals.",
+        "Demonstrate evidence of new learning with regards to knowledge, skills and attitudes required for effective practice in the computing industry in compliance with legal, social, ethical and professional issues."
+      ],
+      "requisites": "",
+      "content": "Training sessions: job seeking skills; including CV writing, interview skills and business etiquette. Making the most of the placement, including; organisational structures, interpersonal skills, professional conduct, BCS codes of practice and conduct, legislation, health and safety, data protection, computer misuse, Personal Development Plan (PDP), the BCS Continuous Professional Development Plan (CPD) scheme, including the Industry Structure Model (ISM), development plans and the record book.Obtaining a placement: applying for vacancies, attending interviews and agreeing on a contract.Work placement: attending the company's induction, liaising with the Industrial Supervisor and Academic Tutor, working with the organisational structure, applying interpersonal skills, taking on responsibilities, working in a professional manner, gathering of evidence for the portfolio and poster session.PDP: identifying specific skills to be developed during placement year by setting up goals and targets in relation to the learning and exposure that will be obtained in the training period.CPD: negotiating a development plan, including cells within the Industry Structure Model (ISM), implementing the development plan and maintaining the record book.Report: presenting the BCS CPD material and portfolio in a report format.Poster presentation and viva: presenting the BCS CPD material and presenting evidence of reflection on both experience gained and knowledge gained through the work placement (portfolio) in a poster session.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Portfolio",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "A series of written reports submitted throughout the placement period, which are assessed collectively and awarded a single overall mark."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Placement",
+          "hours": 900
+        }
+      ],
+      "reading": [
+        {
+          "text": "Cottrell, S. (2015), Skills for Success, 3rd. Palgrave MacMillan.",
+          "url": null
+        },
+        {
+          "text": "Farr, J. (2011), The Quick Resume & Cover Letter Book, 5th. Jist Works.",
+          "url": null
+        },
+        {
+          "text": "Fanthome, C. (2004), Work Placements - A Survival Guide for Students, Palgrave MacMillan.",
+          "url": null
+        },
+        {
+          "text": "Ingram, L. (2015), The Everything Etiquette Book, 2nd. Adams Media.",
+          "url": null
+        },
+        {
+          "text": "Trought, F. (2017), Brilliant Employability Skills, 2nd.",
+          "url": null
+        },
+        {
+          "text": "Website., BCS. (2019), BCS Code of Conduct",
+          "url": "https://cdn.bcs.org/bcs-org-media/2211/bcs-code-of-conduct.pdf"
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/16750"
+    },
+    {
+      "code": "CM3602",
+      "title": "Internet of Things and Wearables",
+      "stage": 3,
+      "semester": 2,
+      "electiveGroup": "1402",
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 9",
+      "aim": "To provide knowledge on concepts, architecture models, and applications of Internet of Things (IoT). To develop skills to implement a simple integrated system which receives and processes data from sensors and responds to the data or transfers the data via the internet.",
+      "outcomes": [
+        "Explain Internet of Things concepts, protocols, technologies, and developmental frameworks.",
+        "Assess privacy, security and trust issues in the Internet of Things.",
+        "Assemble data from a sensor network created with low-cost single board computer systems.",
+        "Formulate an Internet of Things system based on a simple sensor network."
+      ],
+      "requisites": "CM2601, CM1605 or equivalents.",
+      "content": "Concepts of Internet of Things and the technologies utilised. Approaches and Techniques used to develop software for embedded, restricted and interconnected systems. Interfacing hardware and software with sensors, displays and cloud based data collection and visualisation. Fog Computing. Developing sensor systems based on IoT. Wearable Devices. Introduction to Artificial Intelligence of Things (AIoT).",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual Coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Shah, S. (2015), Learning Raspberry Pi, Packt Publishing.",
+          "url": null
+        },
+        {
+          "text": "Mukhopadhyay, S. (2014), Internet of Things: Challenges and Opportunities: 9 (Smart Sensors, Measurement and Instrumentation), Springer.",
+          "url": null
+        },
+        {
+          "text": "Peter Waher. (2015), Learning Internet of Things, Packt Publishing Ltd.",
+          "url": null
+        },
+        {
+          "text": "Maciej Kranz. (2016), Building the Internet of Things: Implement New Business Models, Disrupt Competitors,Transform Your Industry, 1st. Wiley.",
+          "url": null
+        },
+        {
+          "text": "LUBANOVIC, B. (2019), Introducing Python, 2nd. O'Reilly.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11258"
+    },
+    {
+      "code": "CM3603",
+      "title": "Edge Artificial Intelligence",
+      "stage": 3,
+      "semester": 2,
+      "electiveGroup": "1402",
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 9",
+      "aim": "To develop Mobile Edge Computing applications using appropriate software and hardware platforms.",
+      "outcomes": [
+        "Explain the technologies, devices and applications which enable Mobile Edge Computing.",
+        "Review Edge AI applications and advantages over alternate architectures",
+        "Interpret the techniques and technologies used to support inference and training at the Edge",
+        "Point out challenges posed when implementing Edge AI systems and future developments needed to address them.",
+        "Formulate an Edge AI system to solve a real world problem according to specified requirements."
+      ],
+      "requisites": "CM2602, CM2604 or equivalent.",
+      "content": "Mobile app development, prototyping, mobile design, data persistence, web services, JSON/XML, microservices, middleware stacks.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4,5",
+          "description": "Individual coursework assignment covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Parker, G.P. (2016), Platform Revolution: How Networked Markets are Transforming the Economy and How to Make Them Work for You, W.W. Norton & Company Ltd.",
+          "url": null
+        },
+        {
+          "text": "Buyya, R. and Srirama, S. (2019), Fog and Edge Computing: Principles and Paradigms, Wiley.",
+          "url": null
+        },
+        {
+          "text": "Domingos, P. (2015), The Master Algorithm: How the Quest for the Ultimate Learning Machine Will Remake Our World, 1st. Penguin.",
+          "url": null
+        },
+        {
+          "text": "Mayer-Schönberger, V. and Cukier, K. (2013), Big Data: A Revolution that will Transform How we Live, Work and Think, John Murray.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11259"
+    },
+    {
+      "code": "CM4604",
+      "title": "Research Trends",
+      "stage": 4,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 30,
+      "countsTowardsAward": true,
+      "level": "Level 10",
+      "aim": "To excite and enthuse students in the field of computer science with the stat-of-the-art and current research trends conveyed through a mix of seminars, research outputs and discussions. To use a combination of peer review methods, surveys and critical evaluation of current research and advanced scholarship in Artificial Intelligence (AI) and Data Science (DS).",
+      "outcomes": [
+        "Develop research skills including critical analysis, literature searching, academic writing and referencing for the highly dynamic area of Artificial Intelligence and Data Science.",
+        "Examine current and emerging trends in Artificial Intelligence and Data Science and how they affect the development of intelligent systems collaboratively within a team.",
+        "Develop a research proposal to address a specific problem or apply new knowledge using technologies in Artificial Intelligence and Data Science.",
+        "Develop project presentations to analyse the effect of current technologies on the users, consumers and companies including legal, ethical, professional and social issues, and social and data security/governance."
+      ],
+      "requisites": "",
+      "content": "Artificial Intelligence and Data Science trends: The series of departmental seminars will be used to deliver an overview of the state-of-the-art in research topics focused on Intelligent data driven research and applications. These will cover 'hot areas' from Artificial Intelligence and Data Science (such as trends in robotics; neurotechnology, deep learning trends; dialogue systems, AI and ethics, wearables and sensing technologies. User Studies: Observational, questionnaires, surveys and feasibility assessment of a chosen state-of-the-art topic. Use of secondary sources: Literature searches; information sources (online and offline) and gathering. Reading and understanding research papers. Use selected CS databases; use systems for bibliography construction.Critique: Conduct peer reviewing in a professional manner and communicate results; conduct a comparative critical analysis of scholarship in the field.Academic writing: Distinguish between different types of academic writing strategies; write an effective and feasible research proposal; use electronic systems of bibliographic citation. Dissemination: Technical writing, referencing, bibliographies. Practical skills in formatting, building contents and indices. Presentation skills, written and oral. Avoid plagiarism of secondary sources by using a variety of writing strategies.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 60,
+          "outcomes": "1,2",
+          "description": "A Review Paper written, targeting a well reputed research journal/conference (Individual Coursework)."
+        },
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 40,
+          "outcomes": "3,4",
+          "description": "A project proposal for a research work on a trending research topic in AI and Data Science (Group Coursework)."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 40% weighting of Coursework 1 and 60% weighting of Coursework 2. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Coursework 1",
+        "rows": "Coursework 2",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "D",
+            "D",
+            "E",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "F",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 204
+        },
+        {
+          "type": "Contact",
+          "hours": 96
+        }
+      ],
+      "reading": [
+        {
+          "text": "Bott, F. (2014), Professional Issues in Information Technology, 2nd. BCS.",
+          "url": null
+        },
+        {
+          "text": "Wouter de Nooy, Andrej Mrvar, Vladimir Batagelj. (2019), Exploratory Social Network Analysis with Pajek:Revised and Expanded Edition for Updated Software.",
+          "url": null
+        },
+        {
+          "text": "Dragt. (2017), How to Research Trends ; Move Beyond Trendwatching to Kickstart Innovation.",
+          "url": null
+        },
+        {
+          "text": "Victor X. Wang. (2019), Transdisciplinary Knowledge Generation.",
+          "url": null
+        },
+        {
+          "text": "Victor C.X. Wang. (2018), Handbook of Research on Innovative Techniques, Trends, and Analysis for Optimized Research Methods.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11319"
+    },
+    {
+      "code": "CM4607",
+      "title": "Computational Intelligence",
+      "stage": 4,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 10",
+      "aim": "To provide key concepts of adaptive intelligent systems and the design and implementation of such systems for real-world problems.",
+      "outcomes": [
+        "Examine problems in optimisation and machine learning to select suitable solution techniques.",
+        "Develop an adaptive intelligent system for a given application.",
+        "Illustrate current application areas of adaptive intelligent systems.",
+        "Execute selected computational intelligence algorithms in adaptive intelligent systems."
+      ],
+      "requisites": "CM2601 and CM1606 or equivalents.",
+      "content": "Techniques: evolutionary algorithms (GA, EDA, PSO, ACO), local search, constraint satisfaction and optimisation. Applications: function optimisation, artificial life, network analysis, biology and medicine, neural networks, image analysis, engineering, evolutionary art and music. Practical: problem representations, selection, genetic operators, parameter choices, evaluation and tuning of algorithms, toolkits and real world case studies in scientific optimisation, medicine, engineering and industry.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual Coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Kordon, A. (2010), Applying Computational Intelligence: How To Create Value, Springer.",
+          "url": null
+        },
+        {
+          "text": "Kacprzyk J, Pedrycz W. (2015), Springer Handbook of Computational Intelligence.",
+          "url": null
+        },
+        {
+          "text": "Fogel D, Liu D, Keller J. (2016), Fundamentals of Computational Intelligence: Neural Networks, FuzzySystems, and Evolutionary Computation.",
+          "url": null
+        },
+        {
+          "text": "Bhattacharyya, Sná?el, Pan, Debashis. (2019), Hybrid Computational Intelligence: Researchand Applications..",
+          "url": null
+        },
+        {
+          "text": "Kumar, Raman, Wiil. (2019), Recent Advances in Computational Intelligence.Hemanth.",
+          "url": null
+        },
+        {
+          "text": "Jude. (2019), Human Behaviour Analysis Using Intelligent Systems.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11322"
+    },
+    {
+      "code": "CM4609",
+      "title": "Individual Research Project",
+      "stage": 4,
+      "semester": 1,
+      "electiveGroup": null,
+      "credits": 60,
+      "countsTowardsAward": true,
+      "level": "Level 10",
+      "aim": "The aim of the module is to empower students with the expertise to identify and articulate research problems through literature review, identify a gap in the literature and express it in terms of research question(s), collect, collate and clean dataset(s) which would be able to answer the research questions, develop models using the dataset(s), evaluate the models and effectively present the findings, all while adhering to the highest standards of ethical, legal, security and professional conduct in the field.",
+      "outcomes": [
+        "Examine existing research through comprehensive literature reviews to identify gaps in current knowledge within AI and Data Science/Engineering.",
+        "Execute advanced AI and Data Science/Engineering techniques to solve complex problems by implementing and adapting relevant algorithms, models, and methodologies.",
+        "Execute comprehensive experiments using appropriate statistical methods to analyse results and assess the performance and limitations of AI/ML models.",
+        "Critique the ethical implications of AI and Data Science/Engineering research, including issues of bias, security, privacy, and societal impact, while adhering to responsible research practices.",
+        "Communicate complex AI and Data Science/Engineering concepts, methodologies, and findings through well-structured technical reports, presentations, and academic papers tailored to both technical and non-technical audiences."
+      ],
+      "requisites": "",
+      "content": "There is no formal syllabus for this module. Students propose their own project topics where, the project supervisor will assess the proposed project to ensure that it is at the appropriate level and that the necessary resources are available. Project supervisor will support students throughout their project with design, planning, and delivery. The module covers essential skills in problem identification, data collection, preprocessing, model development, evaluation, and communication of research findings. Students will define research problems, conduct literature reviews, gather and preprocess data, and perform exploratory data analysis. They will focus on feature selection, model development, training, evaluation, and validation using suitable machine learning algorithms, addressing data imbalances, and optimizing models. Effective communication through comprehensive reports, presentations, and reflections on the research experience is emphasised. The module also addresses social, ethical, professional, legal, and security issues, preparing students to tackle real-world AI and data science challenges with innovative and ethical solutions.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Dissertation",
+          "weighting": 70,
+          "outcomes": "1,2,3,4",
+          "description": "Written Thesis and Project Solution as integrated outputs of the same individual research project."
+        },
+        {
+          "category": "Practical Examination",
+          "type": "Oral assessment and presentation",
+          "weighting": 30,
+          "outcomes": "5",
+          "description": "A live presentation and oral defence of the individual work."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on a 70% weighting for the coursework and a 30% weighting for the practical examination. An overall minimum grade D is required to pass the module.",
+      "gradingGrid": {
+        "columns": "Practical Examination",
+        "rows": "Coursework",
+        "results": [
+          [
+            "A",
+            "A",
+            "B",
+            "B",
+            "B",
+            "E"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "C",
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "C",
+            "C",
+            "C",
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "C",
+            "D",
+            "D",
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "D",
+            "D",
+            "E",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "E",
+            "F",
+            "F"
+          ]
+        ]
+      },
+      "workload": [
+        {
+          "type": "Contact",
+          "hours": 192
+        },
+        {
+          "type": "Directed/Independent Study",
+          "hours": 408
+        }
+      ],
+      "reading": [
+        {
+          "text": "Russell, S. & Norvig, P. (2020), Artificial Intelligence: A Modern Approach, 4th ed. Pearson.",
+          "url": null
+        },
+        {
+          "text": "Skiena, S.S. (2017), The Data Science Design Manual, Springer.",
+          "url": null
+        },
+        {
+          "text": "Grus, J. (2019), Data Science from Scratch: First Principles with Python, 2nd ed. O'Reilly Media.",
+          "url": null
+        },
+        {
+          "text": "Walliman, N.S.R. (2014), Your Undergraduate Dissertation: The Essential Guide for Success, 2nd ed. Sage, London.",
+          "url": null
+        },
+        {
+          "text": "Booth, W.C. et al. (2016), The Craft of Research, 4th ed. University of Chicago Press.",
+          "url": null
+        },
+        {
+          "text": "Creswell, J.W. & Cresswell, J.D. (2018), Research Design: Qualitative, Quantitative, and Mixed Methods Approaches, 5th ed. Sage.",
+          "url": null
+        },
+        {
+          "text": "Yin, R.K. (2018), Case Study Research and Applications: Design and Methods, 6th ed. Sage.",
+          "url": null
+        },
+        {
+          "text": "Turabian, K.L. (2019), A Manual for Writers of Research Papers, Theses, and Dissertations: Chicago Style for Students and Researchers, 9th ed. University of Chicago Press.",
+          "url": null
+        },
+        {
+          "text": "Machi, L.A. & McEvoy, B.T. (2016), The Literature Review: Six Steps to Success, 3rd ed. Corwin.",
+          "url": null
+        },
+        {
+          "text": "Gorelik, A. (2019), The Enterprise Big Data Lake: Delivering the Promise of Big Data and Data Science, 1st ed. O'Reilly Media.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/16547"
+    },
+    {
+      "code": "CM4608",
+      "title": "Natural Language Processing",
+      "stage": 4,
+      "semester": 1,
+      "electiveGroup": "2542",
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 10",
+      "aim": "To provide competency with natural language processing and information retrieval concepts and their applications to solve real-world problems.",
+      "outcomes": [
+        "Illustrate natural language processing techniques.",
+        "Examine NLP algorithms to reason with textual content.",
+        "Devise textual content for algorithms to satisfy information retrieval needs using a range of similarity metrics.",
+        "Execute a range of technologies learnt to solve a real world problem."
+      ],
+      "requisites": "CM1601, CM1602, CM1606 or equivalents.",
+      "content": "Natural Language Processing Techniques: Tokenization, Stemming, Lemmatization, Part of Speech Tagging (POS), Named Entity Recognition (NER), Chunking, Parsing. Text Representation Techniques: Lexical and paragraph features, Bag-of-words, TF-IDF, Vector Space models, Word and Sentence Embeddings, Contextual Embeddings. Text Classification: Baseline models ? Decision trees, Naïve Bayes, Logistic Regression; Black-box models ? SVM, Random Forrest, Gradient Boosted Trees; Deep Learning models ? RNN, LSTM, CNN, Seq2Seq, Transformers. Document Clustering: K-means, Hierarchical, Density and Distribution based methods.Model Evaluation: Accuracy, Precision, Recall, F1, AUC, SSE Elbow, Silhouette Score, Jacquard Coefficient, Rand-Index. Model Interpretation: Overfitting and regularization, Class Imbalance, Data Augmentation, Hyperparameter tuning, Explainability.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Croft, W. B., Metzler, D. and Strohman, T. (2015), Search Engines Information Retrieval in Practice, Pearson Education Inc.",
+          "url": null
+        },
+        {
+          "text": "Gaber, M.M., Cocea, M., Wiratunga, N. and Goker, A. (2015), Advances in Social Media Analysis, Springer.",
+          "url": null
+        },
+        {
+          "text": "Rusell, A. (2013), Mining the Social Web: Data Mining Facebook, Twitter, LinkedIn, Google+, GitHub, and More, 2nd. O'Reilly Media.",
+          "url": null
+        },
+        {
+          "text": "Provost, F. and Fawcett, T. (2013), Data science for business. Sebastopol, O'Reilly.",
+          "url": null
+        },
+        {
+          "text": "MediaAzzopardi, L., Stein, B., Fuhr, N., Mayr, P., Hauff, C., Hiemstra, D. (2019), Advances in Information Retrieval.",
+          "url": null
+        },
+        {
+          "text": "Bhaskar Mitra and Nick Craswell. (2018), ). An Introduction to Neural Information Retrieval.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11323"
+    },
+    {
+      "code": "CM4610",
+      "title": "Machine Vision",
+      "stage": 4,
+      "semester": 1,
+      "electiveGroup": "2542",
+      "credits": 15,
+      "countsTowardsAward": true,
+      "level": "Level 10",
+      "aim": "To develop understanding of specific concepts related to image processing, computer vision and machine learning along with associated methods and algorithms with emphasis on building practical and real-time machine vision systems.",
+      "outcomes": [
+        "Examine a range of image processing and concepts underlying image analysis and features extraction.",
+        "Illustrate concepts of Machine Learning, image similarity matching and multi-resolution image analysis.",
+        "Execute computer vision algorithms to facilitate capturing, filtering and pre-processing of image and video data.",
+        "Execute knowledge to develop intelligent machine vision systems, with results in written and oral form."
+      ],
+      "requisites": "CM2602, CM2604, and CM3604 or equivalents.",
+      "content": "Image formation and representation, image enhancement techniques- Contrast stretching, histogram equalization, convolution, image smoothing and sharpening, edge detection- Sobel, Canny, Laplacian, Laplacian of Gaussian (LoG), image segmentation, contours, Fourier transform based image processing, Low pass and high pass filters, Morphological image processing- Erosion, dealation, opening, closing, Hit or miss, template matching, image similarity measures, neural networks, NN based image processing, Convolutional neural networks (CNN), Vision transformers, object detection R-CNN, YOLO, generative models GAN.",
+      "assessments": [
+        {
+          "category": "Coursework",
+          "type": "Written assignment",
+          "weighting": 100,
+          "outcomes": "1,2,3,4",
+          "description": "Individual coursework covering all learning outcomes."
+        }
+      ],
+      "gradingRule": "The calculation of the overall grade for this module is based on 100% weighting of the component. An overall minimum grade of D is required to pass this module.",
+      "gradingGrid": null,
+      "workload": [
+        {
+          "type": "Directed/Independent Study",
+          "hours": 102
+        },
+        {
+          "type": "Contact",
+          "hours": 48
+        }
+      ],
+      "reading": [
+        {
+          "text": "Gonzales, R. et al. (2017), Digital Image Processing, 4th. Prentice Hall.",
+          "url": null
+        },
+        {
+          "text": "Perez, J. and Pascau, P. (2013), Image Processing and ImagJ, Packt Publishing.",
+          "url": null
+        },
+        {
+          "text": "Steger, C. et al. (2018), Machine Vision Algorithms and Applications, 2nd. Wiley.",
+          "url": null
+        },
+        {
+          "text": "DAVIESE, E. (2017), Computer Vision: Principles, Algorithms, Applications, Learning, 5th. Academic Press.",
+          "url": null
+        }
+      ],
+      "url": "https://rgu.akarisoftware.com/index.cfm/page/module/moduleId/11325"
+    }
+  ]
+}

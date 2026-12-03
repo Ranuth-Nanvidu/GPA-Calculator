@@ -1,0 +1,755 @@
+/* White marble with green serpentine inlay, after the front of Santa Maria
+   Novella, around a hall painted in lapis and gold leaf. */
+:root {
+  color-scheme: light dark;
+  --marble: #eff2ee;
+  --panel: #fbfcfa;
+  --serpentine: #1d4a3c;
+  --on-serpentine: #fbfcfa;
+  --ink: #12261f;
+  --ink-soft: #4b6057;
+  --line: #c5d0c8;
+  --lapis: #17256e;
+  --lapis-stone: #2b3f97;
+  --lapis-text: #d5ddfa;
+  --gold-a: #ffd877;
+  --gold-b: #e0a83c;
+  --gold-c: #b57d24;
+  --gold-d: #8a5c1e;
+  --vermilion: #c93420;
+  --on-gold: #1c1204;
+  --floor-light: #eff2ee;
+  --floor-dark: #1d4a3c;
+  --display: Marcellus, 'Palatino Linotype', serif;
+  font: 100%/1.5 'Quattrocento Sans', 'Gill Sans', sans-serif;
+  font-variant-numeric: lining-nums;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --marble: #0f1815;
+    --panel: #16221e;
+    --serpentine: #2f6b58;
+    --ink: #e9efe9;
+    --ink-soft: #a5b7ad;
+    --line: #2c3d36;
+    --floor-light: #b9c6bd;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--marble);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 5.5vw, 2rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--serpentine);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-b);
+  outline-offset: 2px;
+}
+
+button,
+.button,
+input,
+select {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--serpentine);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+button,
+.button,
+select {
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--serpentine);
+  color: var(--on-serpentine);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.button:focus-within {
+  outline: 3px solid var(--gold-b);
+  outline-offset: 2px;
+}
+
+.button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.danger,
+.danger:hover {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: #ffffff;
+}
+
+.link,
+.link:hover {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.wrap {
+  width: min(62rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.masthead p {
+  color: var(--ink-soft);
+}
+
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--vermilion);
+  background: var(--panel);
+}
+
+/* The hall */
+
+.hall {
+  overflow: clip;
+  padding-top: 1.75rem;
+  border-bottom: 6px solid var(--serpentine);
+  background: var(--lapis);
+}
+
+.hall-view {
+  position: relative;
+  width: min(52rem, 100% - 1rem, max(22rem, (100svh - 12rem) * 1.36));
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.vault {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.vault text {
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.stars {
+  fill: var(--gold-b);
+}
+
+.vault-wall {
+  fill: var(--lapis);
+}
+
+.floor-light {
+  fill: var(--floor-light);
+}
+
+.floor-dark {
+  fill: var(--floor-dark);
+}
+
+.pier {
+  fill: var(--lapis-stone);
+  stroke: var(--lapis);
+}
+
+.pier-label {
+  fill: var(--lapis-text);
+  font-size: 15px;
+}
+
+.pier-gpa {
+  font-weight: 700;
+}
+
+.stone {
+  cursor: pointer;
+  fill: var(--lapis-text);
+}
+
+.stone-open {
+  cursor: default;
+}
+
+.stone-face {
+  fill: var(--lapis-stone);
+  transition: fill 0.5s ease-out;
+}
+
+.stone-open .stone-face {
+  fill: none;
+  stroke: var(--lapis-text);
+  stroke-dasharray: 4 5;
+}
+
+.stone-carving {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+  color: var(--lapis-text);
+}
+
+.stone[data-grade] .stone-carving {
+  color: var(--on-gold);
+}
+
+.stone:hover .stone-carving,
+.stone:focus-visible .stone-carving {
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+.stone:focus-visible {
+  outline: none;
+}
+
+.stone:focus-visible .stone-face {
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+.stone-grade {
+  font-family: var(--display);
+  font-size: 24px;
+}
+
+.stone-code {
+  font-size: 13px;
+}
+
+.stone[data-grade] {
+  fill: var(--on-gold);
+}
+
+.stone[data-grade='A'] .stone-face {
+  fill: var(--gold-a);
+}
+
+.stone[data-grade='B'] .stone-face {
+  fill: var(--gold-b);
+}
+
+.stone[data-grade='C'] .stone-face {
+  fill: var(--gold-c);
+}
+
+.stone[data-grade='D'] .stone-face {
+  fill: var(--gold-d);
+}
+
+.stone:is([data-grade='E'], [data-grade='F'], [data-grade='NS']) .stone-face {
+  fill: var(--vermilion);
+}
+
+.stone:is([data-grade='D'], [data-grade='E'], [data-grade='F'], [data-grade='NS']) {
+  fill: #ffffff;
+}
+
+/* Placed so the figure stands on the hall's horizon, at the vanishing point. */
+.headline {
+  position: absolute;
+  bottom: 31%;
+  left: 50%;
+  color: var(--lapis);
+  line-height: 1;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.headline h2 {
+  font-size: clamp(0.75rem, 2.6cqw, 1.125rem);
+  letter-spacing: 0.08em;
+}
+
+.gpa {
+  display: block;
+  font-family: var(--display);
+  font-size: 12.5cqw;
+  line-height: 0.95;
+}
+
+@container (max-width: 38rem) {
+  .stone-code,
+  .pier-word {
+    display: none;
+  }
+
+  .stone-grade {
+    font-size: 34px;
+    transform: translateY(9px);
+  }
+
+  .pier-label {
+    font-size: 26px;
+  }
+}
+
+.caption {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.caption > p:first-child {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.legend i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid var(--ink);
+  background: var(--lapis-stone);
+}
+
+.legend [data-grade='A'] {
+  background: var(--gold-a);
+}
+
+.legend [data-grade='B'] {
+  background: var(--gold-b);
+}
+
+.legend [data-grade='C'] {
+  background: var(--gold-c);
+}
+
+.legend [data-grade='D'] {
+  background: var(--gold-d);
+}
+
+.legend [data-grade='E'] {
+  background: var(--vermilion);
+}
+
+.facts {
+  display: grid;
+  margin-top: 2rem;
+  border: 3px solid var(--serpentine);
+  background: var(--panel);
+  text-align: center;
+}
+
+.facts > div {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.facts > div + div {
+  border-top: 3px solid var(--serpentine);
+}
+
+.facts dd:not(.note) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  font-family: var(--display);
+  font-size: 2rem;
+}
+
+.facts small {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.facts .number-field {
+  position: relative;
+}
+
+.facts .number-field span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.facts input {
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+.number-field input {
+  width: 5rem;
+}
+
+/* Modules */
+
+.modules-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 3rem 0 1.25rem;
+}
+
+.modules-head input {
+  width: min(100%, 18rem);
+}
+
+.empty {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+}
+
+.year {
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--serpentine);
+  background: var(--panel);
+}
+
+.year h3 {
+  padding: 0.75rem;
+  background: var(--serpentine);
+}
+
+/* An inlaid marble roundel. */
+.year h3 span {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  place-content: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  outline: 1px solid var(--on-serpentine);
+  outline-offset: 4px;
+  background: var(--marble);
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.year h3 b {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.module {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.module + .module {
+  border-top: 1px solid var(--line);
+}
+
+.module-code {
+  grid-column: 1;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.module-name {
+  display: grid;
+  grid-column: 1;
+  justify-items: start;
+}
+
+.module[data-inactive] .link {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.elective {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.elective input {
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--serpentine);
+}
+
+.grade {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  width: 8rem;
+}
+
+.grade:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-bottom: 3rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+footer summary {
+  cursor: pointer;
+}
+
+footer ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 65ch;
+  padding: 0.5rem 0 0 1.125rem;
+  list-style: disc;
+}
+
+/* Dialogs */
+
+dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 3px solid var(--serpentine);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(12 19 58 / 0.75);
+}
+
+.dialog-body {
+  padding: 0 1.5rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.dialog-body > header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0 0.75rem;
+  background: var(--panel);
+}
+
+.dialog-body > h3 {
+  margin: 1.5rem 0 0.375rem;
+}
+
+.dialog-body > p + p {
+  margin-top: 0.5rem;
+}
+
+.dialog-body > ul:not(.assessments) {
+  padding-left: 1.125rem;
+  list-style: disc;
+}
+
+.dialog-body > ul + p,
+.dialog-body > .status:not(:empty) {
+  margin-top: 1.5rem;
+}
+
+.assessments li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+}
+
+.assessments li + li {
+  margin-top: 0.5rem;
+}
+
+.table-scroll {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.375rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+table th,
+table td {
+  width: 2.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--serpentine);
+  text-align: center;
+}
+
+table th {
+  background: var(--serpentine);
+  color: var(--on-serpentine);
+}
+
+.points,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.actions {
+  margin-top: 0.75rem;
+}
+
+.points .number-field {
+  display: grid;
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .facts > div + div {
+    border-top: 0;
+    border-left: 3px solid var(--serpentine);
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+  }
+
+  .year h3 {
+    padding: 1.25rem 0;
+  }
+
+  .module {
+    grid-template-columns: 4.5rem 1fr auto;
+  }
+
+  .module-name {
+    grid-column: 2;
+  }
+
+  .grade {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-face {
+    transition: none;
+  }
+}
