@@ -84,6 +84,10 @@ export function Summary({ state, onTargetChange, onOpen }: Props) {
             ? 'Add a grade below to see your GPA.'
             : `Your GPA is out of ${Math.max(...Object.values(points))}, from ${creditsGraded(counted, grades)} graded credits.`}
         </p>
+        <p>
+          This GPA isn't official. This site is a fun project to give you an idea of your GPA and help you plan for the
+          future.
+        </p>
         <p className="note" aria-hidden={pointed ? true : undefined}>
           {pointed ? describe(pointed, grades) : 'Each arch is a year. Each stone is a module, sized by its credits.'}
         </p>
