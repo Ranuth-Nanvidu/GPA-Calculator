@@ -64,7 +64,7 @@ export function IncomingTransfer({ saved, incoming, onReplace, onClose }: Incomi
       <p>On this device: {summary(saved)}</p>
       <p>Copying replaces everything saved on this device, including deadlines and settings.</p>
       <div className="actions">
-        <button type="button" onClick={() => onReplace(incoming)}>
+        <button type="button" className="primary" onClick={() => onReplace(incoming)}>
           Copy and replace
         </button>
         <button type="button" onClick={onClose}>

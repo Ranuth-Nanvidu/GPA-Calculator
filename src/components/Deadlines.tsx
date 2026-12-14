@@ -27,20 +27,8 @@ export function Deadlines({ deadlines, current, onChange }: Props) {
   const sorted = [...deadlines].sort((a, b) => a.date.localeCompare(b.date))
 
   return (
-    <section className="wrap deadlines" aria-labelledby="deadlines-title">
-      <div className="section-head">
-        <h2 id="deadlines-title">Deadlines</h2>
-        <div className="actions">
-          {deadlines.length > 0 && (
-            <button type="button" onClick={() => download('deadlines.ics', toCalendar(sorted), 'text/calendar')}>
-              Export to calendar
-            </button>
-          )}
-          <button type="button" onClick={() => setAdding(true)}>
-            Add deadline
-          </button>
-        </div>
-      </div>
+    <section className="sheet deadlines" aria-labelledby="deadlines-title">
+      <h2 id="deadlines-title">Deadlines</h2>
       {!sorted.length && <p className="note">Add due dates to see what's next.</p>}
       <ul>
         {sorted.map((deadline) => (
@@ -63,6 +51,20 @@ export function Deadlines({ deadlines, current, onChange }: Props) {
           </li>
         ))}
       </ul>
+      <div className="actions">
+        <button type="button" onClick={() => setAdding(true)}>
+          Add deadline
+        </button>
+        {deadlines.length > 0 && (
+          <button
+            type="button"
+            className="quiet"
+            onClick={() => download('deadlines.ics', toCalendar(sorted), 'text/calendar')}
+          >
+            Export to calendar
+          </button>
+        )}
+      </div>
       {adding && (
         <AddDeadline
           current={current}
@@ -123,7 +125,7 @@ function AddDeadline({ current, onAdd, onClose }: AddProps) {
           Date
           <input name="date" type="date" required max="9999-12-31" />
         </label>
-        <button type="submit">Add deadline</button>
+        <button type="submit" className="primary">Add deadline</button>
       </form>
     </Dialog>
   )

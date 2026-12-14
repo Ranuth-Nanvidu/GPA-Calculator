@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Deadlines } from './components/Deadlines'
 import { HonoursPlanner } from './components/HonoursPlanner'
+import { Masthead } from './components/Masthead'
 import { ModuleDetails } from './components/ModuleDetails'
 import { ModuleList } from './components/ModuleList'
 import { PrintResults } from './components/PrintResults'
 import { Settings } from './components/Settings'
 import { Summary } from './components/Summary'
 import { IncomingTransfer } from './components/Transfer'
+import { Welcome } from './components/Welcome'
 import { WhatIfBar } from './components/WhatIfBar'
 import { courseUrl, fetchedOn, type Module } from './lib/modules'
+import { overview } from './lib/overview'
 import { savePicture } from './lib/picture'
 import { setGrade, setPart, setResit, type Results } from './lib/results'
 import { loadState, saveState, STORAGE_KEY, type SavedState } from './lib/storage'
@@ -23,11 +26,15 @@ export function App() {
   /** Undefined until the page is opened from a transfer link. Null if that link was damaged. */
   const [incoming, setIncoming] = useState<SavedState | null>()
   const [saveFailed, setSaveFailed] = useState(false)
+  /** The year picked on the chart. A new object each time, so the same year can be picked again. */
+  const [goTo, setGoTo] = useState<{ stage: number } | null>(null)
   const [openModule, setOpenModule] = useState<Module | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [plannerOpen, setPlannerOpen] = useState(false)
   const [pictureFailed, setPictureFailed] = useState(false)
   const state: SavedState = draft ? { ...saved, ...draft } : saved
+  /** Someone with nothing saved sees how the page works instead of an empty chart. */
+  const isNew = !draft && !Object.keys(saved.grades).length && saved.target === null
 
   useEffect(() => setSaveFailed(!saveState(saved)), [saved])
 
@@ -72,17 +79,7 @@ export function App() {
 
   return (
     <>
-      <header className="masthead">
-        <div>
-          <h1>GPA calculator</h1>
-          <p>BSc (Hons) Artificial Intelligence and Data Science, IIT</p>
-        </div>
-        {!draft && (
-          <button type="button" onClick={() => setSettingsOpen(true)}>
-            Settings
-          </button>
-        )}
-      </header>
+      <Masthead gpa={overview(state).gpa} onSettings={draft ? null : () => setSettingsOpen(true)} />
 
       {saveFailed && (
         <p className="alert wrap" role="alert">
@@ -92,50 +89,71 @@ export function App() {
       )}
 
       <main>
-        <Summary state={state} onTargetChange={(target) => update({ target })} onOpen={setOpenModule} />
+        {isNew ? (
+          <Welcome />
+        ) : (
+          <Summary
+            state={state}
+            saved={draft && saved}
+            onTargetChange={(target) => update({ target })}
+            onOpen={setOpenModule}
+            onYear={(stage) => setGoTo({ stage })}
+          />
+        )}
         <div className="tools wrap">
-          <button type="button" onClick={() => setPlannerOpen(true)}>
-            Plan honours
-          </button>
-          {!draft && (
-            <>
-              <button type="button" onClick={startWhatIf}>
+          <p>
+            This GPA isn't official. This site is a fun project to give you an idea of your GPA and help you plan for the
+            future.
+          </p>
+          <div className="actions">
+            {!draft && (
+              <button type="button" className={isNew ? undefined : 'primary'} onClick={startWhatIf}>
                 What if?
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPictureFailed(false)
-                  savePicture(saved).catch((error) => {
-                    console.error(error)
-                    setPictureFailed(true)
-                  })
-                }}
-              >
-                Save picture
-              </button>
-              <button type="button" onClick={() => print()}>
-                Print
-              </button>
-            </>
-          )}
+            )}
+            <button type="button" onClick={() => setPlannerOpen(true)}>
+              Plan honours
+            </button>
+            {!draft && !isNew && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPictureFailed(false)
+                    savePicture(saved).catch((error) => {
+                      console.error(error)
+                      setPictureFailed(true)
+                    })
+                  }}
+                >
+                  Save picture
+                </button>
+                <button type="button" onClick={() => print()}>
+                  Print
+                </button>
+              </>
+            )}
+          </div>
           <p role="status">{pictureFailed && "Your browser couldn't make the picture."}</p>
         </div>
-        <Deadlines
-          deadlines={saved.deadlines}
-          current={saved.current}
-          onChange={(deadlines) => update({ deadlines })}
-        />
-        <ModuleList
-          state={state}
-          onGrade={(code, grade) => updateResults((results) => setGrade(results, code, grade))}
-          onResit={(code, grade) => updateResults((results) => setResit(results, code, grade))}
-          onElective={(group, code) =>
-            updateResults((results) => ({ ...results, electives: { ...results.electives, [group]: code } }))
-          }
-          onCurrent={(current) => update({ current })}
-          onOpen={setOpenModule}
-        />
+        <div className="desk wrap">
+          <Deadlines
+            deadlines={saved.deadlines}
+            current={saved.current}
+            onChange={(deadlines) => update({ deadlines })}
+          />
+          <ModuleList
+            state={state}
+            goTo={goTo}
+            onGrade={(code, grade) => updateResults((results) => setGrade(results, code, grade))}
+            onResit={(code, grade) => updateResults((results) => setResit(results, code, grade))}
+            onElective={(group, code) =>
+              updateResults((results) => ({ ...results, electives: { ...results.electives, [group]: code } }))
+            }
+            onCurrent={(current) => update({ current })}
+            onOpen={setOpenModule}
+          />
+        </div>
       </main>
 
       <footer className="wrap">

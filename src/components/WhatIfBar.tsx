@@ -20,17 +20,19 @@ export function WhatIfBar({ saved, tried, onKeep, onDiscard }: Props) {
 
   return (
     <section ref={ref} className="what-if" aria-label="What if?" tabIndex={-1}>
-      <p>
-        <strong>What if? GPA {results(tried)}</strong>
-        <span>Saved: {results(saved)}. Nothing changes until you keep it.</span>
-      </p>
-      <div className="actions">
-        <button type="button" onClick={onKeep}>
-          Keep these grades
-        </button>
-        <button type="button" onClick={onDiscard}>
-          Discard
-        </button>
+      <div className="wrap">
+        <p>
+          <strong>What if? GPA {results(tried)}</strong>
+          <span>Saved: {results(saved)}. Nothing changes until you keep it.</span>
+        </p>
+        <div className="actions">
+          <button type="button" className="primary" onClick={onKeep}>
+            Keep these grades
+          </button>
+          <button type="button" className="quiet" onClick={onDiscard}>
+            Discard
+          </button>
+        </div>
       </div>
     </section>
   )
