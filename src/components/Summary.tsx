@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { describe } from '../lib/chart'
 import {
   creditsGraded,
   DEGREE_CREDITS,
@@ -8,24 +9,19 @@ import {
   type TargetResult,
 } from '../lib/gpa'
 import type { Module } from '../lib/modules'
-import { overview } from '../lib/overview'
+import { formatGpa, overview } from '../lib/overview'
 import type { SavedState } from '../lib/storage'
+import { Figure } from './Figure'
+import { GradeChart } from './GradeChart'
 import { NumberField } from './NumberField'
-import { describe, Vault } from './Vault'
-
-const LEGEND = [
-  ['A', 'A'],
-  ['B', 'B'],
-  ['C', 'C'],
-  ['D', 'D'],
-  ['E', 'Fail'],
-  [undefined, 'Not graded'],
-] as const
 
 interface Props {
   state: SavedState
+  /** What's saved, while other grades are being tried out. */
+  saved: SavedState | null
   onTargetChange: (target: number | null) => void
   onOpen: (module: Module) => void
+  onYear: (stage: number) => void
 }
 
 function honoursNote(result: Honours | null) {
@@ -48,65 +44,68 @@ function targetNote(result: TargetResult) {
   }
 }
 
-export function Summary({ state, onTargetChange, onOpen }: Props) {
+export function Summary({ state, saved, onTargetChange, onOpen, onYear }: Props) {
   const [pointed, setPointed] = useState<Module | null>(null)
-  const { electives, points, target } = state
-  const { counted, grades, earned, gpa: overall, honours: honoursResult } = overview(state)
+  const { points, target } = state
+  const { counted, grades, earned, gpa: overall, honours } = overview(state)
+  const result = target === null ? null : targetAverage(counted, grades, points, target)
 
   return (
-    <section className="summary" aria-label="Summary">
-      <div className="hall">
-        <div className="hall-view">
-          <Vault grades={grades} electives={electives} points={points} onOpen={onOpen} onPoint={setPointed} />
-          <div className="headline">
+    <section className="summary wrap" aria-label="Summary">
+      <div className="cover">
+        <div className="headline" id="gpa">
+          <output className="gpa">
+            <Figure value={formatGpa(overall)} />
+          </output>
+          <div>
             <h2>GPA</h2>
-            <output className="gpa">{overall === null ? '–' : overall.toFixed(2)}</output>
+            <p>
+              {overall === null
+                ? 'Choose a grade to see it'
+                : `Out of ${Math.max(...Object.values(points))}, from ${creditsGraded(counted, grades)} graded credits`}
+            </p>
           </div>
         </div>
+        <dl className="name-label">
+          <div>
+            <dt>Credits earned</dt>
+            <dd>
+              <strong>{earned}</strong> of {DEGREE_CREDITS}
+            </dd>
+          </div>
+          <div>
+            <dt>Honours class</dt>
+            <dd>
+              {honours && <strong>{honours.name ?? 'None'}</strong>} {honoursNote(honours)}
+            </dd>
+          </div>
+          <div>
+            <dt>Target GPA</dt>
+            <dd>
+              <NumberField label="Target GPA" hideLabel value={target} onChange={onTargetChange} />
+              <span aria-live="polite">{result ? targetNote(result) : 'Enter a GPA to see the average you need.'}</span>
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <dl className="tondi">
-        <div>
-          <dt>Credits earned</dt>
-          <dd className="figure">{earned}</dd>
-          <dd>of {DEGREE_CREDITS}</dd>
-        </div>
-        <div>
-          <dt>Honours class</dt>
-          <dd className="figure">{honoursResult ? (honoursResult.name ?? 'None') : '–'}</dd>
-          <dd>{honoursNote(honoursResult)}</dd>
-        </div>
-      </dl>
-
-      <div className="caption wrap">
-        <p className="lead">
-          {overall === null
-            ? 'Add a grade below to see your GPA.'
-            : `Your GPA is out of ${Math.max(...Object.values(points))}, from ${creditsGraded(counted, grades)} graded credits.`}
-        </p>
-        <p>
-          This GPA isn't official. This site is a fun project to give you an idea of your GPA and help you plan for the
-          future.
-        </p>
+      <div className="sheet chart-sheet">
+        <GradeChart
+          counted={counted}
+          grades={grades}
+          points={points}
+          gpa={overall}
+          savedGpa={saved && overview(saved).gpa}
+          needed={result?.kind === 'needed' ? result.average : null}
+          onOpen={onOpen}
+          onPoint={setPointed}
+          onYear={onYear}
+        />
         <p className="note" aria-hidden={pointed ? true : undefined}>
-          {pointed ? describe(pointed, grades) : 'Each arch is a year. Each stone is a module, sized by its credits.'}
+          {pointed
+            ? describe(pointed, grades[pointed.code])
+            : 'Each square is 15 credits wide. The line across is your GPA, the average height of the coloured squares.'}
         </p>
-        <ul className="legend">
-          {LEGEND.map(([grade, label]) => (
-            <li key={label}>
-              <i data-grade={grade} />
-              {label}
-            </li>
-          ))}
-        </ul>
-        <div className="target">
-          <NumberField label="Target GPA" value={target} onChange={onTargetChange} />
-          <p aria-live="polite">
-            {target === null
-              ? 'Enter a GPA to see the average you need.'
-              : targetNote(targetAverage(counted, grades, points, target))}
-          </p>
-        </div>
       </div>
     </section>
   )

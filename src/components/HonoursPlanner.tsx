@@ -48,7 +48,7 @@ export function HonoursPlanner({ state, onClose }: { state: SavedState; onClose:
                   <tr key={code}>
                     <th scope="row">
                       {modules.find((m) => m.code === code)?.title ?? 'Your elective'}
-                      <span className="note"> {credits} credits</span>
+                      <span className="note">{credits} credits</span>
                     </th>
                     {routes.map((route, set) => (
                       <td key={set} data-grade={route[index]}>
